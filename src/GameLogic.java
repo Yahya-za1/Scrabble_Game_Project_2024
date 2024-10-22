@@ -62,7 +62,7 @@ public class GameLogic {
             Tile[] word = player.getTilesForWord(wordInput);
 
             // Validates and places the word if possible
-            if(word != null && dictionary.isValidWord(wordInput) && board.placeWord(word, row, collumn, horizontal)) {
+            if(word != null && dictionary.isValidWord(wordInput) && board.enterWord(word, row, collumn, horizontal)) {
                 player.removeTiles(wordInput);  // Removes used tiles from player inventory
                 nextPlayer();  // Moves onto next player
             } else {
