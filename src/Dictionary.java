@@ -31,7 +31,7 @@ public class Dictionary {
 
 
     /**
-     * Reads words from a "Words.txt" and adds them to the wordBank set.
+     * Reads words from a "Words.txt" and adds them to the words set.
      */
     public void createWords(String s) {
         try (BufferedReader reader = new BufferedReader(new FileReader("WordDictionary/words.txt"))) {
@@ -46,10 +46,8 @@ public class Dictionary {
 
 
     /**
-     * Checks if a given word exists in wordBank.
-     *
      * @param word The word to check.
-     * @return true if the word exists in the wordBank, false otherwise.
+     * @return true if the word exists in the words, false otherwise.
      */
     public boolean isWord(String word) {
         return words.contains(word);
