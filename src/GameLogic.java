@@ -3,7 +3,6 @@
  */
 
 import java.util.Scanner;
-import java.util.Arrays;
 
 public class GameLogic {
     private Board board;
@@ -17,7 +16,7 @@ public class GameLogic {
     public GameLogic(String[] playerNames) {
 
         board = new Board();
-        dictionary = new Dictionary("words.txt");  // Loads words
+        dictionary = new Dictionary("WordDictionary/words.txt");  // Loads words
         players = new Player[playerNames.length];
 
         int i = 0;
