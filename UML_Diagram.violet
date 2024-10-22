@@ -5,10 +5,10 @@
    <object class="com.horstmann.violet.ClassNode" id="ClassNode0">
     <void property="attributes">
      <void property="text">
-      <string>- Board board
-- Player[] players
-- Dictionary dictionary
-- int currentPlayer
+      <string>-board:  Board 
+- players: Player[]
+- dictionary: Dictionary
+- currentPlayer: Int
 </string>
      </void>
     </void>
@@ -49,7 +49,7 @@
    <object class="com.horstmann.violet.ClassNode" id="ClassNode1">
     <void property="attributes">
      <void property="text">
-      <string>- Tiles[][] Grid</string>
+      <string>- Grid: Tiles[][]</string>
      </void>
     </void>
     <void property="methods">
@@ -89,8 +89,8 @@
    <object class="com.horstmann.violet.ClassNode" id="ClassNode2">
     <void property="attributes">
      <void property="text">
-      <string>- Tiles[] tiles
-- String name
+      <string>- tiles: Tiles[]
+- name: String
 </string>
      </void>
     </void>
@@ -134,7 +134,7 @@
    <object class="com.horstmann.violet.ClassNode" id="ClassNode3">
     <void property="attributes">
      <void property="text">
-      <string>- ArrayList &lt;String&gt; validWords</string>
+      <string>- validWords: ArrayList &lt;String&gt;</string>
      </void>
     </void>
     <void property="methods">
@@ -173,8 +173,8 @@
    <object class="com.horstmann.violet.ClassNode" id="ClassNode4">
     <void property="attributes">
      <void property="text">
-      <string>- Char letter
-- Int value</string>
+      <string>- letter: Char
+- value: Int</string>
      </void>
     </void>
     <void property="methods">
