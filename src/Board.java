@@ -2,6 +2,8 @@
  * Class Author: Salim Habbal
  */
 
+import java.util.Arrays;
+
 public class Board {
 
     // Constant for size of the board
