@@ -38,4 +38,37 @@ public class Board {
         }
         System.out.println(); // For spacing
     }
+
+    /**
+     * Enters word onto the Board (vertical or horizontal)
+     */
+    public  boolean enterWord(Tile[] word, int row, int collumn, boolean horizontal){
+
+        if(horizontal){
+            // First check if word even fits
+            if((collumn + word.length) > SIZE){
+                System.out.println("Word does not work horizontally, try another");
+                return false;
+            }
+            int i = 0;
+            while (i < word.length) {
+                grid[row][collumn + i] = word[i];  // Places each Tile object
+                i++;
+            }
+        }
+        else
+        {
+            // First check if word even fits
+            if((row + word.length) > SIZE) {
+                System.out.println("Word does not work vertically, try another");
+                return false;
+            }
+            int i = 0;
+            while (i < word.length) {
+                grid[row + i][collumn] = word[i];  // Places each Tile object
+                i++;
+            }
+        }
+        return true;
+    }
 }
