@@ -5,70 +5,50 @@
 import java.util.Arrays;
 
 public class Board {
-
     // Constant for size of the board
     private static final int SIZE = 15;
 
-    // Boars is a array Tiles
+    // Board is an array of Tiles
     private Tile[][] grid;
 
-    /**
-     * Creates Board with empty spaces
-     */
-    public Board(){
+    // Creates Board with empty spaces
+    public Board() {
         grid = new Tile[SIZE][SIZE];
     }
 
-    /**
-     * Shows what the Board looks like in console
-     * ('.' = empty space)
-     */
-    public void currentBoard(){
-        System.out.println("\n Current Board:");
-
-        for(Tile[] row : grid){
-            for(Tile tile : row){
-                if(tile == null){ // Prints "." if tile is empty
+    // Shows the Board in the console ('.' = empty space)
+    public void currentBoard() {
+        System.out.println("\nCurrent Board:");
+        for (Tile[] row : grid) {
+            for (Tile tile : row) {
+                if (tile == null) {
                     System.out.print(". ");
-                }
-                else
-                {  // Gets letter currently on tile
-                   System.out.print(tile.getLetter() + " ");
+                } else {
+                    System.out.print(tile.getLetter() + " ");
                 }
             }
-            System.out.println(); // For spacing
+            System.out.println();
         }
-        System.out.println(); // For spacing
+        System.out.println();
     }
 
-    /**
-     * Enters word onto the Board (vertical or horizontal)
-     */
-    public  boolean enterWord(Tile[] word, int row, int collumn, boolean horizontal){
-
-        if(horizontal){
-            // First check if word even fits
-            if((collumn + word.length) > SIZE){
-                System.out.println("Word does not work horizontally, try another");
+    // Enters word onto the Board (vertical or horizontal)
+    public boolean enterWord(Tile[] word, int row, int column, boolean horizontal) {
+        if (horizontal) {
+            if ((column + word.length) > SIZE) {
+                System.out.println("Word does not fit horizontally.");
                 return false;
             }
-            int i = 0;
-            while (i < word.length) {
-                grid[row][collumn + i] = word[i];  // Places each Tile object
-                i++;
+            for (int i = 0; i < word.length; i++) {
+                grid[row][column + i] = word[i];
             }
-        }
-        else
-        {
-            // First check if word even fits
-            if((row + word.length) > SIZE) {
-                System.out.println("Word does not work vertically, try another");
+        } else {
+            if ((row + word.length) > SIZE) {
+                System.out.println("Word does not fit vertically.");
                 return false;
             }
-            int i = 0;
-            while (i < word.length) {
-                grid[row + i][collumn] = word[i];  // Places each Tile object
-                i++;
+            for (int i = 0; i < word.length; i++) {
+                grid[row + i][column] = word[i];
             }
         }
         return true;
