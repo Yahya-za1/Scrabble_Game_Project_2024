@@ -15,7 +15,7 @@
 
 ## **Test Instructions**
 
-1. Run Game.Java to start the game.  
+1. Run GameLogic.Java to start the game.  
 2. Place titles on the board to form words.  
 3. Scores will be calculated based on title values and board bonuses.  
 4. Ensure words are valid using the dictionary.txt file.
