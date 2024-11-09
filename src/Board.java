@@ -19,8 +19,19 @@ public class Board {
     // Shows the Board in the console ('.' = empty space)
     public void currentBoard() {
         System.out.println("\nCurrent Board:");
-        for (Tile[] row : grid) {
-            for (Tile tile : row) {
+
+        // Prints column headers
+        System.out.print("   "); // Space for row numbers
+        for (int col = 0; col < SIZE; col++) {
+            System.out.print((char) ('A' + col) + " ");
+        }
+        System.out.println();
+
+        // Prints each row with row numbers on the left
+        for (int row = 0; row < SIZE; row++) {
+            System.out.printf("%2d ", row + 1); // Row number
+            for (int col = 0; col < SIZE; col++) {
+                Tile tile = grid[row][col];
                 if (tile == null) {
                     System.out.print(". ");
                 } else {
