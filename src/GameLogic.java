@@ -63,6 +63,9 @@ public class GameLogic {
             Tile[] wordTiles = createTilesFromWord(wordInput);
             if (wordTiles != null && board.enterWord(wordTiles, row, column, horizontal)) {
                 System.out.println("Word placed successfully!");
+                player.addPointsForWord(wordTiles);  // Updates the player's score
+                System.out.println(player.getName() + "'s score: " + player.getScore());  // Displays updated score
+                player.removeTiles(wordInput);  // Removes used tiles from player's letters
                 nextPlayer();
             } else {
                 System.out.println("Invalid move. Try another.");
