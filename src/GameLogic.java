@@ -28,6 +28,9 @@ public class GameLogic {
             board.currentBoard();
             Player player = players[currentPlayer];
             System.out.println(player.getName() + "'s turn.");
+
+            System.out.println("Your letters: " + player.showTiles());  // Shows letters the player has
+
             System.out.println("Enter word, row, column, and orientation (H/V) or 'pass':");
 
             String input = scanner.nextLine();
