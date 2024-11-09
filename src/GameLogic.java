@@ -21,7 +21,7 @@ public class GameLogic {
     }
 
     // Starts the game
-    public void start() {
+    public void startGame() {
         Scanner scanner = new Scanner(System.in);
 
         while (true) {
