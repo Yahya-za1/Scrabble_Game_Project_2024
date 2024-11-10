@@ -10,6 +10,10 @@ public class Board {
 
     // Board is an array of Tiles
     private Tile[][] grid;
+    
+    public Tile[][] getGrid() {
+        return grid;
+    }
 
     // Creates Board with empty spaces
     public Board() {
