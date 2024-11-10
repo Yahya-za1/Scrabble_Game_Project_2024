@@ -6,12 +6,14 @@ import java.util.Scanner;
 public class GameLogic {
     private Board board;
     private Player[] players;
+    private TileBag bag;
     private Dictionary dictionary;
     private int currentPlayer;
 
     // Sets up the game.
     public GameLogic(String[] playerNames) {
         board = new Board();
+        bag = new TileBag();
         dictionary = new Dictionary("WordDictionary/words.txt");  // Loads words from the dictionary file
         players = new Player[playerNames.length];
         for (int i = 0; i < playerNames.length; i++) {

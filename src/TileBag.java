@@ -8,85 +8,85 @@ public class TileBag {
     public TileBag() {
         Tiles = new ArrayList<>();
         for (int i = 0; i < 2; i++) {
-            Tiles.add(new Tile(' ', 0));
+            Tiles.add(new Tile('?'));
         }
         for (int i = 0; i < 9; i++) {
-            Tiles.add(new Tile('A', 1));
+            Tiles.add(new Tile('A'));
         }
         for (int i = 0; i < 2; i++) {
-            Tiles.add(new Tile('B', 3));
+            Tiles.add(new Tile('B'));
         }
         for (int i = 0; i < 2; i++) {
-            Tiles.add(new Tile('C', 3));
+            Tiles.add(new Tile('C'));
         }
         for (int i = 0; i < 4; i++) {
-            Tiles.add(new Tile('D', 2));
+            Tiles.add(new Tile('D'));
         }
         for (int i = 0; i < 12; i++) {
-            Tiles.add(new Tile('E', 1));
+            Tiles.add(new Tile('E'));
         }
         for (int i = 0; i < 2; i++) {
-            Tiles.add(new Tile('F', 4));
+            Tiles.add(new Tile('F'));
         }
         for (int i = 0; i < 3; i++) {
-            Tiles.add(new Tile('G', 2));
+            Tiles.add(new Tile('G'));
         }
         for (int i = 0; i < 2; i++) {
-            Tiles.add(new Tile('H', 4));
+            Tiles.add(new Tile('H'));
         }
         for (int i = 0; i < 9; i++) {
-            Tiles.add(new Tile('I', 1));
+            Tiles.add(new Tile('I'));
         }
         for (int i = 0; i < 1; i++) {
-            Tiles.add(new Tile('J', 8));
+            Tiles.add(new Tile('J'));
         }
         for (int i = 0; i < 1; i++) {
-            Tiles.add(new Tile('K', 5));
+            Tiles.add(new Tile('K'));
         }
         for (int i = 0; i < 4; i++) {
-            Tiles.add(new Tile('L', 1));
+            Tiles.add(new Tile('L'));
         }
         for (int i = 0; i < 2; i++) {
-            Tiles.add(new Tile('M', 3));
+            Tiles.add(new Tile('M'));
         }
         for (int i = 0; i < 6; i++) {
-            Tiles.add(new Tile('N', 1));
+            Tiles.add(new Tile('N'));
         }
         for (int i = 0; i < 8; i++) {
-            Tiles.add(new Tile('O', 1));
+            Tiles.add(new Tile('O'));
         }
         for (int i = 0; i < 2; i++) {
-            Tiles.add(new Tile('P', 3));
+            Tiles.add(new Tile('P'));
         }
         for (int i = 0; i < 1; i++) {
-            Tiles.add(new Tile('Q', 10));
+            Tiles.add(new Tile('Q'));
         }
         for (int i = 0; i < 6; i++) {
-            Tiles.add(new Tile('R', 1));
+            Tiles.add(new Tile('R'));
         }
         for (int i = 0; i < 4; i++) {
-            Tiles.add(new Tile('S', 1));
+            Tiles.add(new Tile('S'));
         }
         for (int i = 0; i < 6; i++) {
-            Tiles.add(new Tile('T', 1));
+            Tiles.add(new Tile('T'));
         }
         for (int i = 0; i < 4; i++) {
-            Tiles.add(new Tile('U', 1));
+            Tiles.add(new Tile('U'));
         }
         for (int i = 0; i < 2; i++) {
-            Tiles.add(new Tile('V', 4));
+            Tiles.add(new Tile('V'));
         }
         for (int i = 0; i < 2; i++) {
-            Tiles.add(new Tile('W', 4));
+            Tiles.add(new Tile('W'));
         }
         for (int i = 0; i < 1; i++) {
-            Tiles.add(new Tile('X', 8));
+            Tiles.add(new Tile('X'));
         }
         for (int i = 0; i < 2; i++) {
-            Tiles.add(new Tile('Y', 4));
+            Tiles.add(new Tile('Y'));
         }
         for (int i = 0; i < 1; i++) {
-            Tiles.add(new Tile('V', 10));
+            Tiles.add(new Tile('Z'));
         }
 
         Collections.shuffle(Tiles);
