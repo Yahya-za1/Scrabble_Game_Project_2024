@@ -84,7 +84,7 @@ public class GameLogic {
         for (int i = 0; i < word.length(); i++) {
             char letter = word.charAt(i);
             int score = getLetterScore(letter); // Simple method to determine letter score, could be more detailed
-            tiles[i] = new Tile(letter, score);
+            tiles[i] = new Tile(letter);
         }
         return tiles;
     }
