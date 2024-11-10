@@ -65,7 +65,7 @@ public class ScrabbleFrame extends JFrame {
         boolean horizontal = true;
 
         // Place the word on the board
-        if (board.enterWord(exampleWord, row, col, horizontal)) {
+        if (board.enterWord(exampleWord, row, col, horizontal) != -1) {
             updateBoardGUI();
         } else {
             JOptionPane.showMessageDialog(this, "Failed to place word on the board!");

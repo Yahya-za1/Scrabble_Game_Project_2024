@@ -10,6 +10,7 @@ public class Board {
 
     // Board is an array of Tiles
     private Tile[][] grid;
+    private Dictionary dictionary;
     
     public Tile[][] getGrid() {
         return grid;
@@ -18,6 +19,7 @@ public class Board {
     // Creates Board with empty spaces
     public Board() {
         grid = new Tile[SIZE][SIZE];
+        dictionary = new Dictionary("WordDictionary/words.txt");  // Loads words from the dictionary file
     }
 
     // Shows the Board in the console ('.' = empty space)
@@ -48,7 +50,7 @@ public class Board {
     }
 
     // Enters word onto the Board (vertical or horizontal)
-    public int enterWord(Tile[] word, int row, int column, boolean horizontal, Dictionary dictionary) {
+    public int enterWord(Tile[] word, int row, int column, boolean horizontal) {
         Tile[][] tempBoard = new Tile[SIZE][SIZE];
         for (int i = 0; i < SIZE; i++){
             for (int j = 0; j < SIZE; j++){
