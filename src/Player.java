@@ -26,18 +26,30 @@ public class Player {
     public Tile[] getTilesForWord(String word) {
         List<Tile> result = new ArrayList<>();
         String copyWord = word.toUpperCase();
+        List<Tile> tempHand = new ArrayList<>(tiles);
 
         for (char letter : copyWord.toCharArray()) {
             boolean found = false;
-            for (Tile tile : tiles) {
+            for (Tile tile : tempHand) {
                 if (tile.getLetter() == letter) {
                     result.add(tile);
+                    tempHand.remove(tile);
                     found = true;
                     break;
                 }
             }
             if (!found) {
-                return null; // Can't spell the word with current tiles
+                for (Tile tile: tempHand) { // search for wildcard at lower priority
+                    if (tile.getLetter() == '?') {
+                        result.add(tile);
+                        tempHand.remove(tile);
+                        found = true;
+                        break;
+                    }
+                }
+                if(!found) {
+                    return null; // Can't spell the word with current tiles
+                }
             }
         }
 

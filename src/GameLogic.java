@@ -63,7 +63,7 @@ public class GameLogic {
             }
 
             // Create tiles from the input word
-            Tile[] wordTiles = createTilesFromWord(wordInput);
+            Tile[] wordTiles = player.getTilesForWord(wordInput);
             if (wordTiles != null && board.enterWord(wordTiles, row, column, horizontal)) {
                 System.out.println("Word placed successfully!");
                 player.addPointsForWord(wordTiles);  // Updates the player's score
