@@ -68,6 +68,12 @@ public class Player {
         tiles.add(tile);
     }
 
+    public void drawHand(TileBag bag){
+        while (tiles.size() < 7){
+            tiles.add(bag.DrawTile());
+        }
+    }
+
     // Updates the player's score by adding points for a word
     public void addPointsForWord(Tile[] wordTiles) {
         int wordScore = 0;

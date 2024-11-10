@@ -18,6 +18,7 @@ public class GameLogic {
         players = new Player[playerNames.length];
         for (int i = 0; i < playerNames.length; i++) {
             players[i] = new Player(playerNames[i]);
+            players[i].drawHand(bag);
         }
         currentPlayer = 0;  // Start with the first player
     }
