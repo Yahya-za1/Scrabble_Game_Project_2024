@@ -28,6 +28,9 @@ public class GameLogic {
             board.currentBoard();
             Player player = players[currentPlayer];
             System.out.println(player.getName() + "'s turn.");
+
+            System.out.println("Your letters: " + player.showTiles());  // Shows letters the player has
+
             System.out.println("Enter word, row, column, and orientation (H/V) or 'pass':");
 
             String input = scanner.nextLine();
@@ -60,6 +63,9 @@ public class GameLogic {
             Tile[] wordTiles = createTilesFromWord(wordInput);
             if (wordTiles != null && board.enterWord(wordTiles, row, column, horizontal)) {
                 System.out.println("Word placed successfully!");
+                player.addPointsForWord(wordTiles);  // Updates the player's score
+                System.out.println(player.getName() + "'s score: " + player.getScore());  // Displays updated score
+                player.removeTiles(wordInput);  // Removes used tiles from player's letters
                 nextPlayer();
             } else {
                 System.out.println("Invalid move. Try another.");

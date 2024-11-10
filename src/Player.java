@@ -5,6 +5,7 @@ import java.util.List;
 public class Player {
     private String name;
     private List<Tile> tiles;
+    private int score;  // Tracks the player's score
 
     // Constructor
     public Player(String name) {
@@ -65,5 +66,19 @@ public class Player {
     // Adds a tile to player's collection
     public void addTile(Tile tile) {
         tiles.add(tile);
+    }
+
+    // Updates the player's score by adding points for a word
+    public void addPointsForWord(Tile[] wordTiles) {
+        int wordScore = 0;
+        for (Tile tile : wordTiles) {
+            wordScore += tile.getScore();  // Each tile has a score
+        }
+        this.score += wordScore;  // Update the player's total score
+    }
+
+    // Returns the player's current score
+    public int getScore() {
+        return score;
     }
 }
