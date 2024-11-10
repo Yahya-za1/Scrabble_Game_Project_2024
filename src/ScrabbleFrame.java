@@ -9,6 +9,9 @@ public class ScrabbleFrame extends JFrame {
     private JLabel scoreLabel;
     private JLabel rackLabel;
     private Board board;
+    private JButton endTurnButton;
+    private Player[] players;
+    private int currentPlayerIndex;
 
     public ScrabbleFrame() {
         super("Scrabble Game");
@@ -20,6 +23,13 @@ public class ScrabbleFrame extends JFrame {
 
         // Initialize Board
         board = new Board(); // Assuming you have your existing Board class
+
+        // Initialize Players (example with 2 players)
+        players = new Player[] {
+                new Player("Player 1"),
+                new Player("Player 2")
+        };
+        currentPlayerIndex = 0;
 
         // Create Main Panel for the Board
         JPanel boardPanel = new JPanel(new GridLayout(BOARD_SIZE, BOARD_SIZE));
@@ -44,6 +54,16 @@ public class ScrabbleFrame extends JFrame {
         rackPanel.add(scoreLabel);
         rackPanel.add(rackLabel);
 
+        // Create and add "End Turn" button
+        endTurnButton = new JButton("End Turn");
+        endTurnButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                handleEndTurn();
+            }
+        });
+        rackPanel.add(endTurnButton);
+
         // Add Panels to Frame
         this.add(boardPanel, BorderLayout.CENTER);
         this.add(rackPanel, BorderLayout.SOUTH);
@@ -57,19 +77,16 @@ public class ScrabbleFrame extends JFrame {
 
     // Sample method to add a word to the board and update the GUI
     private void createSampleTiles() {
-        // Sample word and position
-        Tile[] exampleWord = {
-                new Tile('H'), new Tile('E'), new Tile('L'), new Tile('L'), new Tile('O')
-        };
-        int row = 7, col = 7;
-        boolean horizontal = true;
+        // Give the current player a set of tiles for testing
+        Player currentPlayer = players[currentPlayerIndex];
+        currentPlayer.addTile(new Tile('H'));
+        currentPlayer.addTile(new Tile('E'));
+        currentPlayer.addTile(new Tile('L'));
+        currentPlayer.addTile(new Tile('L'));
+        currentPlayer.addTile(new Tile('O'));
 
-        // Place the word on the board
-        if (board.enterWord(exampleWord, row, col, horizontal)) {
-            updateBoardGUI();
-        } else {
-            JOptionPane.showMessageDialog(this, "Failed to place word on the board!");
-        }
+        // Update rack display
+        updateRackDisplay();
     }
 
     // Updates the GUI display based on the board state
@@ -87,6 +104,50 @@ public class ScrabbleFrame extends JFrame {
                 }
             }
         }
+    }
+
+    // Updates the rack display for the current player
+    private void updateRackDisplay() {
+        Player currentPlayer = players[currentPlayerIndex];
+        rackLabel.setText(currentPlayer.getName() + "'s rack: " + currentPlayer.showTiles());
+        scoreLabel.setText("Score: " + currentPlayer.getScore());
+    }
+
+    // Handles ending the turn
+    private void handleEndTurn() {
+        Player currentPlayer = players[currentPlayerIndex];
+
+        // Example word placement logic; replace this with actual user input logic
+        Tile[] exampleWord = currentPlayer.getTilesForWord("HELLO"); // Replace with the actual word placed
+        int row = 7, col = 7;
+        boolean horizontal = true; // Example; replace with actual orientation from the player's input
+
+        if (exampleWord == null) {
+            JOptionPane.showMessageDialog(this, "Invalid word or not enough tiles!");
+            return;
+        }
+
+        // Place word and validate
+        if (board.enterWord(exampleWord, row, col, horizontal)) {
+            // Add points to the player (assumes word is valid; modify if additional validation is needed)
+            currentPlayer.addPointsForWord(exampleWord);
+
+            // Update the board display
+            updateBoardGUI();
+
+            // Remove used tiles from player's rack
+            currentPlayer.removeTiles("HELLO"); // Replace with actual word
+        } else {
+            JOptionPane.showMessageDialog(this, "Invalid word placement!");
+            return;
+        }
+
+        // Switch to the next player
+        currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
+
+        // Update GUI for the next player
+        updateRackDisplay();
+        JOptionPane.showMessageDialog(this, players[currentPlayerIndex].getName() + "'s turn!");
     }
 
     // Main method for launching the GUI
