@@ -64,14 +64,9 @@ public class ScrabbleFrame extends JFrame {
         });
         rackPanel.add(endTurnButton);
 
-        // Add Panels to Frame
         this.add(boardPanel, BorderLayout.CENTER);
         this.add(rackPanel, BorderLayout.SOUTH);
-
-        // Create Sample Tiles for Testing
         createSampleTiles();
-
-        // Show the Frame
         this.setVisible(true);
     }
 
@@ -117,7 +112,6 @@ public class ScrabbleFrame extends JFrame {
     private void handleEndTurn() {
         Player currentPlayer = players[currentPlayerIndex];
 
-        // Example word placement logic; replace this with actual user input logic
         Tile[] exampleWord = currentPlayer.getTilesForWord("HELLO"); // Replace with the actual word placed
         int row = 7, col = 7;
         boolean horizontal = true; // Example; replace with actual orientation from the player's input
@@ -131,11 +125,7 @@ public class ScrabbleFrame extends JFrame {
         if (board.enterWord(exampleWord, row, col, horizontal)) {
             // Add points to the player (assumes word is valid; modify if additional validation is needed)
             currentPlayer.addPointsForWord(exampleWord);
-
-            // Update the board display
             updateBoardGUI();
-
-            // Remove used tiles from player's rack
             currentPlayer.removeTiles("HELLO"); // Replace with actual word
         } else {
             JOptionPane.showMessageDialog(this, "Invalid word placement!");
