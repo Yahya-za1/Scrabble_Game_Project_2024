@@ -95,6 +95,10 @@ public class Player {
         this.score += wordScore;  // Update the player's total score
     }
 
+    public void addScore(int turnScore){
+        this.score += turnScore;
+    }
+
     // Returns the player's current score
     public int getScore() {
         return score;
