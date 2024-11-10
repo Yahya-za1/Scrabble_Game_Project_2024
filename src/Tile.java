@@ -3,7 +3,7 @@ public class Tile {
     private int score;
 
     // Constructor
-    public Tile(char letter, int score) {
+    public Tile(char letter) {
         this.letter = letter;
         this.score = calculateScore(letter);
     }
