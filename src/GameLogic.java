@@ -83,6 +83,7 @@ public class GameLogic {
         }
     }
 
+
     // Moves to the next player
     private void nextPlayer() {
         currentPlayer = (currentPlayer + 1) % players.length;

@@ -140,7 +140,7 @@ public class Board {
                     }
                 } else {
                     tempBoard[i][column] = word[i-row];
-                    mainString = mainString.concat(String.valueOf(tempBoard[i][row].getLetter()));
+                    mainString = mainString.concat(String.valueOf(tempBoard[i][column].getLetter()));
                     score += tempBoard[i][column].getScore();
                     int branchScore = 0;
                     String branchString = "";
