@@ -6,18 +6,21 @@ import java.util.Scanner;
 public class GameLogic {
     private Board board;
     private Player[] players;
-    private Dictionary dictionary;
+    private TileBag bag;
     private int currentPlayer;
+    private int numpasses; //game ends if both players pass twice
 
     // Sets up the game.
     public GameLogic(String[] playerNames) {
         board = new Board();
-        dictionary = new Dictionary("WordDictionary/words.txt");  // Loads words from the dictionary file
+        bag = new TileBag();
         players = new Player[playerNames.length];
         for (int i = 0; i < playerNames.length; i++) {
             players[i] = new Player(playerNames[i]);
+            players[i].drawHand(bag);
         }
         currentPlayer = 0;  // Start with the first player
+        numpasses = 0;
     }
 
     // Starts the game
@@ -36,8 +39,14 @@ public class GameLogic {
             String input = scanner.nextLine();
 
             if (input.equalsIgnoreCase("pass")) {
+                numpasses += 1;
+                if (numpasses == 4) {
+                    endGame();
+                }
                 nextPlayer();
                 continue;
+            } else {
+                numpasses = 0;
             }
 
             String[] parts = input.split(" ");
@@ -60,10 +69,11 @@ public class GameLogic {
             }
 
             // Create tiles from the input word
-            Tile[] wordTiles = createTilesFromWord(wordInput);
-            if (wordTiles != null && board.enterWord(wordTiles, row, column, horizontal)) {
+            Tile[] wordTiles = player.getTilesForWord(wordInput);
+            int turnScore = board.enterWord(wordTiles, row, column, horizontal);
+            if (wordTiles != null && turnScore != -1) {
                 System.out.println("Word placed successfully!");
-                player.addPointsForWord(wordTiles);  // Updates the player's score
+                player.addScore(turnScore); // changed how score is added due to allow intersecting words
                 System.out.println(player.getName() + "'s score: " + player.getScore());  // Displays updated score
                 player.removeTiles(wordInput);  // Removes used tiles from player's letters
                 nextPlayer();
@@ -73,9 +83,14 @@ public class GameLogic {
         }
     }
 
+
     // Moves to the next player
     private void nextPlayer() {
         currentPlayer = (currentPlayer + 1) % players.length;
+    }
+
+    //ends the game for when neither player moves for 4 turns
+    private void endGame(){
     }
 
     // Helper method to create tiles from a word (each letter will be converted to a Tile)

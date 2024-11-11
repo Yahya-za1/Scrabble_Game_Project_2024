@@ -26,18 +26,30 @@ public class Player {
     public Tile[] getTilesForWord(String word) {
         List<Tile> result = new ArrayList<>();
         String copyWord = word.toUpperCase();
+        List<Tile> tempHand = new ArrayList<>(tiles);
 
         for (char letter : copyWord.toCharArray()) {
             boolean found = false;
-            for (Tile tile : tiles) {
+            for (Tile tile : tempHand) {
                 if (tile.getLetter() == letter) {
                     result.add(tile);
+                    tempHand.remove(tile);
                     found = true;
                     break;
                 }
             }
             if (!found) {
-                return null; // Can't spell the word with current tiles
+                for (Tile tile: tempHand) { // search for wildcard at lower priority
+                    if (tile.getLetter() == '?') {
+                        result.add(tile);
+                        tempHand.remove(tile);
+                        found = true;
+                        break;
+                    }
+                }
+                if(!found) {
+                    return null; // Can't spell the word with current tiles
+                }
             }
         }
 
@@ -68,6 +80,12 @@ public class Player {
         tiles.add(tile);
     }
 
+    public void drawHand(TileBag bag){
+        while (tiles.size() < 7){
+            tiles.add(bag.DrawTile());
+        }
+    }
+
     // Updates the player's score by adding points for a word
     public void addPointsForWord(Tile[] wordTiles) {
         int wordScore = 0;
@@ -75,6 +93,10 @@ public class Player {
             wordScore += tile.getScore();  // Each tile has a score
         }
         this.score += wordScore;  // Update the player's total score
+    }
+
+    public void addScore(int turnScore){
+        this.score += turnScore;
     }
 
     // Returns the player's current score

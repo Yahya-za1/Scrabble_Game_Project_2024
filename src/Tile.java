@@ -30,6 +30,10 @@ public class Tile {
         }
     }
 
+    public void assignWildValue(char letter){
+        this.letter = letter;
+    }
+
     // Getter for letter
     public char getLetter() {
         return letter;
