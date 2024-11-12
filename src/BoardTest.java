@@ -13,7 +13,7 @@ public class BoardTest {
     @Test
     public void testPlaceHorizontalWordSuccessfully() {
         Tile[] word = { new Tile('H'), new Tile('E'), new Tile('L'), new Tile('L'), new Tile('O') };
-        boolean placed = board.enterWord(word, 7, 7, true);  // Place "HELLO" horizontally
+        boolean placed = (board.enterWord(word, 7, 7, true) != -1);  // Place "HELLO" horizontally
 
         assertTrue(placed, "Word should be placed successfully on the board");
     }
@@ -21,7 +21,7 @@ public class BoardTest {
     @Test
     public void testPlaceVerticalWordSuccessfully() {
         Tile[] word = { new Tile('H'), new Tile('I') };
-        boolean placed = board.enterWord(word, 5, 5, false);  // Place "HI" vertically
+        boolean placed = (board.enterWord(word, 5, 5, false) != -1);  // Place "HI" vertically
 
         assertTrue(placed, "Word should be placed successfully on the board");
     }
@@ -29,7 +29,7 @@ public class BoardTest {
     @Test
     public void testWordPlacementOutOfBounds() {
         Tile[] word = { new Tile('H'), new Tile('I'), new Tile('T') };
-        boolean placed = board.enterWord(word, 14, 14, true);  // Attempt to place out of bounds
+        boolean placed = (board.enterWord(word, 14, 14, true) != -1);  // Attempt to place out of bounds
 
         assertFalse(placed, "Word should not be placed if it goes out of board bounds");
     }

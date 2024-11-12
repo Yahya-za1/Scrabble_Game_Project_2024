@@ -76,6 +76,8 @@ public class ScrabbleFrame extends JFrame {
                 rotate();
             }
         });
+        rackPanel.add(directButton);
+
         passButton = new JButton("pass");
         passButton.addActionListener(new ActionListener() {
             @Override
@@ -83,7 +85,7 @@ public class ScrabbleFrame extends JFrame {
                 pass();
             }
         });
-        rackPanel.add(directButton);
+        rackPanel.add(passButton);
 
         this.add(boardPanel, BorderLayout.CENTER);
         this.add(rackPanel, BorderLayout.SOUTH);
@@ -129,9 +131,9 @@ public class ScrabbleFrame extends JFrame {
         passCount += 1;
         if (passCount == 4) {
             if (players[0].getScore() > players[1].getScore()) {
-                JOptionPane.showMessageDialog(this, players[0].getName() + "wins");
+                JOptionPane.showMessageDialog(this, players[0].getName() + " wins");
             } else {
-                JOptionPane.showMessageDialog(this, players[1].getName() + "wins");
+                JOptionPane.showMessageDialog(this, players[1].getName() + " wins");
             }
         } else {
             currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
@@ -171,6 +173,7 @@ public class ScrabbleFrame extends JFrame {
         // Switch to the next player
         currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
         players[currentPlayerIndex].drawHand(bag);
+        passCount = 0;
 
         // Update GUI for the next player
         updateRackDisplay();

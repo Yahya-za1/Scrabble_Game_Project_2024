@@ -75,7 +75,7 @@ public class Board {
                 } else if (tempBoard[row][i] == null && i < column){
                     score = 0;
                     mainString = "";
-                } else if (tempBoard[row][i] == null && i >= (column + word.length)){
+                } else if (tempBoard[row][i] == null && i >= (column + word.length)) {
                     if (dictionary.isWord(mainString)) {
                         System.out.println(mainString);
                         grid = tempBoard;
