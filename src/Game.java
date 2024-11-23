@@ -4,33 +4,26 @@
  * and starting the game loop through GameLogic.
  */
 
-import java.util.Scanner;
+import javax.swing.*;
 
 public class Game {
-
     public static void main(String[] args) {
-        // Scanner for user input
-        Scanner scanner = new Scanner(System.in);
-
-        // Welcome message and player setup
-        System.out.println("Welcome to Scrabble!");
-        System.out.print("Enter the number of players: ");
-        int numPlayers = scanner.nextInt();
-        scanner.nextLine(); // Consume the newline
-
-        // Initialize array to store player names
-        String[] playerNames = new String[numPlayers];
+        // Setup players
+        int numPlayers = Integer.parseInt(JOptionPane.showInputDialog("Enter number of players (2-4):"));
+        Player[] players = new Player[numPlayers];
         for (int i = 0; i < numPlayers; i++) {
-            System.out.print("Enter name for player " + (i + 1) + ": ");
-            playerNames[i] = scanner.nextLine();
+            String name = JOptionPane.showInputDialog("Enter name for Player " + (i + 1) + ":");
+            players[i] = new Player(name);
         }
 
-        // Initialize game logic with player names and start the game
-        GameLogic gameLogic = new GameLogic(playerNames);
-        gameLogic.startGame();  // Begin the main game loop
+        // Initialize game components
+        Board board = new Board();
+        ScrabbleFrame frame = new ScrabbleFrame(board, players);
 
-        // Close the scanner
-        scanner.close();
+        // Game loop
+        JOptionPane.showMessageDialog(null, "Game started!");
+        GameLogic gameLogic = new GameLogic(players, board, frame);
+        gameLogic.startGame();  // Start the game logic loop
     }
 }
 

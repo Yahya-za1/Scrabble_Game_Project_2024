@@ -1,128 +1,83 @@
 /**
  * Class Author: Salim Habbal
  */
-import java.util.Scanner;
-
 public class GameLogic {
-    private Board board;
-    private Player[] players;
-    private TileBag bag;
-    private int currentPlayer;
-    private int numpasses; //game ends if both players pass twice
+    private Board board;  // Game board
+    private Player[] players;  // Array of players
+    private int currentPlayerIndex;  // Index to track the current player
+    private ScrabbleFrame frame;  // Reference to the GUI frame
 
-    // Sets up the game.
-    public GameLogic(String[] playerNames) {
-        board = new Board();
-        bag = new TileBag();
-        players = new Player[playerNames.length];
-        for (int i = 0; i < playerNames.length; i++) {
-            players[i] = new Player(playerNames[i]);
-            players[i].drawHand(bag);
-        }
-        currentPlayer = 0;  // Start with the first player
-        numpasses = 0;
+    public GameLogic(Player[] players, Board board, ScrabbleFrame frame) {
+        this.players = players;
+        this.board = board;
+        this.frame = frame;
+        this.currentPlayerIndex = 0;  // Start with the first player
     }
 
-    // Starts the game
+    // Main game loop
     public void startGame() {
-        Scanner scanner = new Scanner(System.in);
-
         while (true) {
-            board.currentBoard();
-            Player player = players[currentPlayer];
-            System.out.println(player.getName() + "'s turn.");
+            Player currentPlayer = players[currentPlayerIndex];
+            System.out.println(currentPlayer.getName() + "'s turn.");
 
-            System.out.println("Your letters: " + player.showTiles());  // Shows letters the player has
-
-            System.out.println("Enter word, row, column, and orientation (H/V) or 'pass':");
-
-            String input = scanner.nextLine();
-
-            if (input.equalsIgnoreCase("pass")) {
-                numpasses += 1;
-                if (numpasses == 4) {
-                    endGame();
-                }
-                nextPlayer();
-                continue;
-            } else {
-                numpasses = 0;
-            }
-
-            String[] parts = input.split(" ");
-            if (parts.length != 4) {
-                System.out.println("Invalid input format. Please try again.");
+            // Simulate player's action (Play word or pass turn)
+            String word = frame.getWordInput();
+            if (word == null || word.trim().equalsIgnoreCase("pass")) {
+                passTurn();
                 continue;
             }
 
-            String wordInput = parts[0].toUpperCase();  // Allow any word directly
-            int row, column;
-            boolean horizontal;
-
-            try {
-                row = Integer.parseInt(parts[1]);
-                column = Integer.parseInt(parts[2]);
-                horizontal = parts[3].equalsIgnoreCase("H");
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid row/column. Please try again.");
+            // Validate and process the word
+            Tile[] wordTiles = currentPlayer.getTilesForWord(word.trim());
+            if (wordTiles == null) {
+                frame.showMessage("Invalid word or insufficient tiles!");
                 continue;
             }
 
-            // Create tiles from the input word
-            Tile[] wordTiles = player.getTilesForWord(wordInput);
-            int turnScore = board.enterWord(wordTiles, row, column, horizontal);
-            if (wordTiles != null && turnScore != -1) {
-                System.out.println("Word placed successfully!");
-                player.addScore(turnScore); // changed how score is added due to allow intersecting words
-                System.out.println(player.getName() + "'s score: " + player.getScore());  // Displays updated score
-                player.removeTiles(wordInput);  // Removes used tiles from player's letters
-                nextPlayer();
-            } else {
-                System.out.println("Invalid move. Try another.");
+            // Get position and orientation from the player
+            int row = frame.getRowInput();
+            int col = frame.getColInput();
+            boolean horizontal = frame.isHorizontal();
+
+            // Place the word on the board
+            int score = board.enterWord(wordTiles, row, col, horizontal);
+            if (score == -1) {
+                frame.showMessage("Invalid word placement!");
+                continue;
             }
+
+            // Update player score and remove used tiles
+            currentPlayer.addScore(score);
+            currentPlayer.removeTiles(word);
+
+            // Update the GUI and move to the next player
+            updateGUI();
+            nextPlayer();
         }
     }
 
+    // Method to pass the turn to the next player
+    private void passTurn() {
+        frame.showMessage(players[currentPlayerIndex].getName() + " passed their turn.");
+        nextPlayer();
+    }
 
-    // Moves to the next player
+    // Method to update the GUI
+    private void updateGUI() {
+        frame.updateBoardAndScores(board.getGrid(), getScores());
+    }
+
+    // Method to switch to the next player
     private void nextPlayer() {
-        currentPlayer = (currentPlayer + 1) % players.length;
+        currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
     }
 
-    //ends the game for when neither player moves for 4 turns
-    private void endGame(){
-    }
-
-    // Helper method to create tiles from a word (each letter will be converted to a Tile)
-    private Tile[] createTilesFromWord(String word) {
-        Tile[] tiles = new Tile[word.length()];
-        for (int i = 0; i < word.length(); i++) {
-            char letter = word.charAt(i);
-            int score = getLetterScore(letter); // Simple method to determine letter score, could be more detailed
-            tiles[i] = new Tile(letter);
+    // Helper method to get the scores of all players
+    private int[] getScores() {
+        int[] scores = new int[players.length];
+        for (int i = 0; i < players.length; i++) {
+            scores[i] = players[i].getScore();
         }
-        return tiles;
-    }
-
-    // Simplified scoring system (could be improved)
-    private int getLetterScore(char letter) {
-        switch (Character.toUpperCase(letter)) {
-            case 'A': case 'E': case 'I': case 'O': case 'N': case 'R': case 'T': case 'L': case 'S': case 'U':
-                return 1;
-            case 'D': case 'G':
-                return 2;
-            case 'B': case 'C': case 'M': case 'P':
-                return 3;
-            case 'F': case 'H': case 'V': case 'W': case 'Y':
-                return 4;
-            case 'K':
-                return 5;
-            case 'J': case 'X':
-                return 8;
-            case 'Q': case 'Z':
-                return 10;
-            default:
-                return 1;
-        }
+        return scores;
     }
 }
