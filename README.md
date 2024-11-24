@@ -17,38 +17,39 @@
 
 **GUI Development (View)**
 
-* **Design and Implementation:** The game board layout was created in a JFrame window using ScrabbleFrame.
-* **ScrabbleView:** This class is responsible for rendering all the UI elements of the game, including displaying the game board, player scores, and tiles. It communicates with the GameLogic to reflect the real-time state of the game visually.
-* **Mouse Interaction:** Mouse events were implemented in ScrabbleView to allow players to place tiles on the board by dragging and clicking. The user can interact with the board through these interactions.
-* **Refinement:** Several tests were conducted to ensure smooth interaction, such as preventing tiles from being placed in invalid locations.
-* **Design Choices:** The GUI was designed with a simple interface that displays the board, tiles, and player scores. Feedback for valid and invalid moves is provided via dialog boxes.
+* **Design and Implementation:** The game board layout in ScrabbleFrame was updated to support special tiles, including double and triple letter/word scores, which are visually distinct.
+* **ScrabbleView Enhancements:** Real-time score rendering and visual updates for the board were added, along with drag-and-drop functionality for tiles. Tile placements are now dynamically validated, with valid and invalid moves highlighted, and end-of-game summaries are displayed with final scores and the winner.
+* **Reset Button:** A reset button was added to allow players to restart the game without closing the application.
+* **Feedback and Summaries:** Dialog boxes were added to provide feedback for invalid moves and to display end-of-game summaries.
+
 
 **Game Controller (Controller)**
 
-* **Player Turns:** The game logic for player turns, including drawing tiles and updating the board, was integrated into the controller (ScrabbleEvent).
-* **Model-View Communication:** ScrabbleEvent connects the ScrabbleView (UI) with the GameLogic (model) to update the UI in real time. When the game state changes (e.g., after a valid move), ScrabbleView updates to show the new board and player scores.
-* **Move Validation:** The controller provides feedback for invalid moves, such as trying to place tiles in an already occupied spot or submitting an invalid word.
-* **End of Game:** The controller also handles end-of-game scenarios, such as determining when the game is over based on the availability of moves.
-
+* **Tile Swapping:** Implemented logic for players to exchange tiles with the bag.
+* **AI Integration:** SBasic AI functionality was added, enabling AI players to play optimal moves using dictionary suggestions for word generation.
+* **Game Reset and Restart:** Functionality was added to reset the game state, including resetting the board, scores, and player hands.
+* **Player Turn Logic:** Player turn handling was enhanced to account for tile swaps, AI moves, and end-of-game conditions.
+* **End of Game Handling:** Logic was added to detect when the game ends, such as when no valid moves remain or all tiles are used. End-of-game dialogs summarizing the results were implemented.
+  
 **Model Unit Testing and Data Validation (Model)**
 
-* **Unit Tests:** Unit tests were created for core game logic, including word placement and scoring.
-* **Bug Fixing:** Minor bugs in the word validation logic were fixed, ensuring that words could be correctly placed on the board.
-* **Testing Coverage:** All key functions, such as tile validation and score calculation, were thoroughly tested to ensure accuracy.
-* **Model Updates:** The UML diagrams were updated to reflect the changes to the model, especially with the introduction of the ScrabbleView and the ScrabbleEvent controller.
+* **Unit Tests:** Added tests for tile swapping functionality, AI move generation and execution, scoring calculations for special tiles, and reset and restart mechanics.
+* **Bug Fixing:** Fixed issues with adjacency validation and scoring to ensure correct handling of complex word placements.
+* **Testing Coverage:** Extended testing for all new features, including real-time score updates, special tile scoring, and game-ending logic.
+* **Model Updates:** The UML diagrams were updated to reflect the changes to the model, especially with the introduction of the AI integration.
 
 **Documentation and UML Updates**
 
-* **Updated UML Diagrams:** The UML class and sequence diagrams were updated to reflect the new ScrabbleFrame, ScrabbleEvent, ScrabbleView, and GameLogic components.
-* **README:** The README file was updated to include setup instructions, new features in the game, and a breakdown of tasks.
-* **Design Changes:** The data structures were slightly modified to handle player turns, tile placements, and score tracking.
-
+* **Updated UML Diagrams:** The UML diagrams now include changes to the model, view, and controller components, as well as new methods and attributes for special tiles, AI integration, and game resets.
+* **README:** The README file was expanded to highlight these new features and describe enhanced gameplay mechanics.
+* **Design Changes:** Data structures were updated to handle special tile scoring and reset functionality, and player and board interactions were refined for smoother integration of the new features.
+* 
 ## **Breakdown of Responsibilities**
 
-* Yahya Al Khateeb: GUI Development (View)
-* Salim Habbal: Unit tests, Game.java, bug/feedback fixes
-* Aziz Hamad: Readme, UML diagrams  
-* James Tucker:  Game Controller (Controller)
+* Yahya Al Khateeb: Readme, UML diagrams 
+* Salim Habbal: Testing, Bug Fixes
+* Aziz Hamad: Blank Tiles, Premium Squares
+* James Tucker: AI Player Implementation
 
 
 
