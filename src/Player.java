@@ -1,4 +1,5 @@
 
+import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,6 +24,7 @@ public class Player {
     }
 
     // Converts a word to an array of Tiles if possible
+    // Converts a word to an array of Tiles if possible
     public Tile[] getTilesForWord(String word) {
         List<Tile> result = new ArrayList<>();
         String copyWord = word.toUpperCase();
@@ -39,15 +41,22 @@ public class Player {
                 }
             }
             if (!found) {
-                for (Tile tile: tempHand) { // search for wildcard at lower priority
-                    if (tile.getLetter() == '?') {
+                for (Tile tile : tempHand) { // Check for blank tile as a fallback
+                    if (tile.isBlank()) {
+                        // Prompt user for which letter the blank tile represents
+                        String inputLetter = JOptionPane.showInputDialog(null, "Assign a letter for the blank tile (?):");
+                        while (inputLetter == null || inputLetter.length() != 1 || !Character.isLetter(inputLetter.charAt(0))) {
+                            inputLetter = JOptionPane.showInputDialog(null, "Invalid input. Please enter a single letter:");
+                        }
+                        char assignedLetter = inputLetter.toUpperCase().charAt(0);
+                        tile.assignWildValue(assignedLetter);
                         result.add(tile);
                         tempHand.remove(tile);
                         found = true;
                         break;
                     }
                 }
-                if(!found) {
+                if (!found) {
                     return null; // Can't spell the word with current tiles
                 }
             }
@@ -55,6 +64,7 @@ public class Player {
 
         return result.toArray(new Tile[0]);
     }
+
 
     // Removes tiles used in a word
     public void removeTiles(String word) {
