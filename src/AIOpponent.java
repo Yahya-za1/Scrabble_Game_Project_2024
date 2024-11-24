@@ -21,6 +21,7 @@ public class AIOpponent {
             for(Tile j : i){
                 if(j != null){
                     isEmpty = false;
+                    break;
                 }
             }
         }
@@ -118,11 +119,11 @@ public class AIOpponent {
     }
 
     public String tilesToWord(Tile[] tiles){
-        String word = "";
+        StringBuilder word = new StringBuilder();
         for (Tile t : tiles){
-            word += t.getLetter();
+            word.append(t.getLetter());
         }
-        return word;
+        return word.toString();
     }
 
     public static void main(String[] args) {
