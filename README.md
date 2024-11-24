@@ -1,16 +1,16 @@
 
 
-# **Milestone 2**
+# **Milestone 3**
 
 ## **File Names**
-* **ScrabbleFrame.java:** Manages the main JFrame layout for the GUI.
-* **ScrabbleEvent.java:** Handles user interactions and communicates with the game logic (controller).
-* **ScrabbleView.java:** Responsible for rendering the UI elements, such as the game board and player scores, on the screen.
-* **GameLogic.java:** Manages the game logic, including player turns, tile validation, and board updates.
-* **Player.java:** Represents the players, managing their tiles and scores.
-* **Title.java:** Defines individual letter tiles used in the game.
-* **Board.java:** Represents the board, managing tile placement and game grid.
-* **Dictionary.java:** Validates words using the dictionary.
+* **ScrabbleFrame.java:** manages the main JFrame layout for the GUI, with added support for resetting the game, displaying special tiles, and enabling tile swapping.
+* **ScrabbleEvent.java:** handles user interactions, communicates with the game logic, and integrates additional actions like tile swapping, AI moves, and game resets.
+* **ScrabbleView.java:** is responsible for rendering the UI elements such as the game board, player scores, and special tiles, highlighting valid and invalid moves, updating real-time scores, and providing a visual reset option.
+* **GameLogic.java:** manages the game logic, including player turns, tile validation, special tile scoring, AI moves, and board updates, while also tracking the game state to handle end-of-game conditions. 
+* **Player.java:** represents the players, managing their tiles, scores, tile swapping, and AI-specific behaviors. 
+* **Title.java:** defines individual letter tiles used in the game, supporting special scoring tiles such as double and triple letter/word scores.
+* **Board.java:** represents the board, managing tile placement, special tiles, and game grid reset functionality.
+* **Dictionary.java:** validates words using the dictionary and provides word suggestions for AI players.
 
   
 ## **New Features and Updates**
