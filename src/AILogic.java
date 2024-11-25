@@ -104,18 +104,18 @@ public class AILogic {
                                         System.arraycopy(attempt,0, startOfWord, 0, attempt.length-1);
                                         int score = -1;
                                         if ((col - attempt.length) > 0) {
-                                            score = board.enterWord(attempt, row, (col - attempt.length), true);
+                                            score = board.enterWord(startOfWord, row, (col - attempt.length + 1), true);
                                         }
                                         if (score != -1) {
-                                            System.out.println("AI entered: " + tilesToWord(startOfWord) + ",Row: " + row + ",Col: " + (col - attempt.length) + ",hor: True");
+                                            System.out.println("AI entered: " + tilesToWord(startOfWord) + ",Row: " + row + ",Col: " + (col - attempt.length + 1) + ",hor: True");
                                             player.removeTiles(tilesToWord(startOfWord));
                                             return score;
                                         }
                                         if ((row - attempt.length) > 0) {
-                                            score = board.enterWord(attempt, (row - attempt.length), col, false);
+                                            score = board.enterWord(startOfWord, (row - attempt.length + 1), col, false);
                                         }
                                         if (score != -1) {
-                                            System.out.println("AI entered: " + tilesToWord(startOfWord) + ",Row: " + (row - attempt.length) + ",Col: " + col + ",hor: False");
+                                            System.out.println("AI entered: " + tilesToWord(startOfWord) + ",Row: " + (row - attempt.length + 1) + ",Col: " + col + ",hor: False");
                                             player.removeTiles(tilesToWord(startOfWord));
                                             return score;
                                         }
