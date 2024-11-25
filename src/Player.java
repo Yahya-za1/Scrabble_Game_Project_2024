@@ -2,16 +2,29 @@
 import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class Player {
     private String name;
     private List<Tile> tiles;
     private int score;  // Tracks the player's score
+    private boolean isAI;
 
     // Constructor
     public Player(String name) {
         this.name = name;
         this.tiles = new ArrayList<>();
+        System.out.println(Objects.equals(name, "bot"));
+        if (Objects.equals(name, "bot")) {
+            this.isAI = true;
+        } else {
+            this.isAI = false;
+        }
+    }
+
+    //checks whether player is human or not
+    public boolean isAI() {
+        return isAI;
     }
 
     // Shows tiles in player's possession
