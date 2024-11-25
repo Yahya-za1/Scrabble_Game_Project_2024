@@ -3,6 +3,7 @@ import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 public class Player {
     private String name;
@@ -41,6 +42,9 @@ public class Player {
     public Tile[] getTilesForWord(String word) {
         List<Tile> result = new ArrayList<>();
         String copyWord = word.toUpperCase();
+        List<Character> remaining = new ArrayList<>(word.chars()
+                .mapToObj(c -> (char) c)
+                .toList());
         List<Tile> tempHand = new ArrayList<>(tiles);
 
         for (char letter : copyWord.toCharArray()) {
@@ -49,6 +53,15 @@ public class Player {
                 if (tile.getLetter() == letter) {
                     result.add(tile);
                     tempHand.remove(tile);
+                    int charIndex = 0;
+                    for (char c : remaining){
+                        if (c == tile.getLetter()){
+                            remaining.remove(charIndex);
+                            break;
+                        }
+                        charIndex += 1;
+                    }
+
                     found = true;
                     break;
                 }
@@ -57,11 +70,14 @@ public class Player {
                 for (Tile tile : tempHand) { // Check for blank tile as a fallback
                     if (tile.isBlank()) {
                         // Prompt user for which letter the blank tile represents
+                        /*
                         String inputLetter = JOptionPane.showInputDialog(null, "Assign a letter for the blank tile (?):");
                         while (inputLetter == null || inputLetter.length() != 1 || !Character.isLetter(inputLetter.charAt(0))) {
                             inputLetter = JOptionPane.showInputDialog(null, "Invalid input. Please enter a single letter:");
                         }
-                        char assignedLetter = inputLetter.toUpperCase().charAt(0);
+
+                         */
+                        char assignedLetter = remaining.getFirst();
                         tile.assignWildValue(assignedLetter);
                         result.add(tile);
                         tempHand.remove(tile);
