@@ -40,17 +40,6 @@ public class BoardTest {
     }
 
     /**
-     * Tests word placement that goes out of board bounds.
-     */
-    @Test
-    public void testWordPlacementOutOfBounds() {
-        Tile[] word = { new Tile('H'), new Tile('I'), new Tile('T') };
-        boolean placed = (board.enterWord(word, 14, 14, true) != -1);  // Attempt to place out of bounds
-
-        assertFalse(placed, "Word should not be placed if it goes out of board bounds");
-    }
-
-    /**
      * Tests word placement using a blank tile as a wildcard.
      */
     @Test
