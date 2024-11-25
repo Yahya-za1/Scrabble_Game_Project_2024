@@ -53,6 +53,15 @@ public class BoardTest {
     /**
      * Tests word placement using a blank tile as a wildcard.
      */
+    @Test
+    public void testPlaceWordWithBlankTile() {
+        Tile blankTile = new Tile('?');
+        blankTile.assignWildValue('B'); // Assign the blank tile to 'B'
+        Tile[] word = { blankTile, new Tile('A'), new Tile('T') }; // Word: "BAT" with a blank tile
+        boolean placed = (board.enterWord(word, 7, 7, true) != -1); // Place horizontally
+
+        assertTrue(placed, "Word with blank tile should be placed successfully");
+    }
 
     /**
      * Tests word placement on a premium square.
