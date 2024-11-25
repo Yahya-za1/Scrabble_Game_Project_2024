@@ -11,7 +11,10 @@ public class Board {
     // Board is an array of Tiles
     private Tile[][] grid;
     private Dictionary dictionary;
-    
+    private int[][] premiumSquares; // Grid to store premium square info (using constants)
+
+
+
     public Tile[][] getGrid() {
         return grid;
     }
@@ -20,6 +23,75 @@ public class Board {
     public Board() {
         grid = new Tile[SIZE][SIZE];
         dictionary = new Dictionary("WordDictionary/words.txt");  // Loads words from the dictionary file
+        premiumSquares = new int[SIZE][SIZE]; // Initialize premium square grid
+        initializePremiumSquares();
+
+    }
+    private void initializePremiumSquares() {
+        // Initialize all squares to NONE by default
+        for (int row = 0; row < SIZE; row++) {
+            for (int col = 0; col < SIZE; col++) {
+                premiumSquares[row][col] = PremiumSquares.NONE;
+            }
+        }
+        //triple word
+        premiumSquares[0][0] = PremiumSquares.TRIPLE_WORD;
+        premiumSquares[0][7] = PremiumSquares.TRIPLE_WORD;
+        premiumSquares[0][14] = PremiumSquares.TRIPLE_WORD;
+        premiumSquares[7][0] = PremiumSquares.TRIPLE_WORD;
+        premiumSquares[7][14] = PremiumSquares.TRIPLE_WORD;
+        premiumSquares[14][0] = PremiumSquares.TRIPLE_WORD;
+        premiumSquares[14][7] = PremiumSquares.TRIPLE_WORD;
+        premiumSquares[14][14] = PremiumSquares.TRIPLE_WORD;
+        //double word
+        premiumSquares[1][1] = PremiumSquares.DOUBLE_WORD;
+        premiumSquares[2][2] = PremiumSquares.DOUBLE_WORD;
+        premiumSquares[3][3] = PremiumSquares.DOUBLE_WORD;
+        premiumSquares[4][4] = PremiumSquares.DOUBLE_WORD;
+        premiumSquares[13][13] = PremiumSquares.DOUBLE_WORD;
+        premiumSquares[12][12] = PremiumSquares.DOUBLE_WORD;
+        premiumSquares[11][11] = PremiumSquares.DOUBLE_WORD;
+        premiumSquares[10][10] = PremiumSquares.DOUBLE_WORD;
+        premiumSquares[13][1] = PremiumSquares.DOUBLE_WORD;
+        premiumSquares[12][2] = PremiumSquares.DOUBLE_WORD;
+        premiumSquares[11][3] = PremiumSquares.DOUBLE_WORD;
+        premiumSquares[10][4] = PremiumSquares.DOUBLE_WORD;
+        premiumSquares[1][13] = PremiumSquares.DOUBLE_WORD;
+        premiumSquares[2][12] = PremiumSquares.DOUBLE_WORD;
+        premiumSquares[3][11] = PremiumSquares.DOUBLE_WORD;
+        premiumSquares[4][10] = PremiumSquares.DOUBLE_WORD;
+        //triple letter
+        premiumSquares[5][1] = PremiumSquares.TRIPLE_LETTER;
+        premiumSquares[9][1] = PremiumSquares.TRIPLE_LETTER;
+        premiumSquares[5][5] = PremiumSquares.TRIPLE_LETTER;
+        premiumSquares[5][9] = PremiumSquares.TRIPLE_LETTER;
+        premiumSquares[5][13] = PremiumSquares.TRIPLE_LETTER;
+        premiumSquares[9][9] = PremiumSquares.TRIPLE_LETTER;
+        premiumSquares[9][5] = PremiumSquares.TRIPLE_LETTER;
+        premiumSquares[9][13] = PremiumSquares.TRIPLE_LETTER;
+        //double letter
+        premiumSquares[0][3] = PremiumSquares.DOUBLE_LETTER;
+        premiumSquares[7][3] = PremiumSquares.DOUBLE_LETTER;
+        premiumSquares[14][3] = PremiumSquares.DOUBLE_LETTER;
+        premiumSquares[0][11] = PremiumSquares.DOUBLE_LETTER;
+        premiumSquares[7][11] = PremiumSquares.DOUBLE_LETTER;
+        premiumSquares[14][11] = PremiumSquares.DOUBLE_LETTER;
+        premiumSquares[6][6] = PremiumSquares.DOUBLE_LETTER;
+        premiumSquares[8][6] = PremiumSquares.DOUBLE_LETTER;
+        premiumSquares[6][8] = PremiumSquares.DOUBLE_LETTER;
+        premiumSquares[8][8] = PremiumSquares.DOUBLE_LETTER;
+        premiumSquares[3][0] = PremiumSquares.DOUBLE_LETTER;
+        premiumSquares[3][14] = PremiumSquares.DOUBLE_LETTER;
+        premiumSquares[11][0] = PremiumSquares.DOUBLE_LETTER;
+        premiumSquares[11][14] = PremiumSquares.DOUBLE_LETTER;
+        premiumSquares[6][2] = PremiumSquares.DOUBLE_LETTER;
+        premiumSquares[8][2] = PremiumSquares.DOUBLE_LETTER;
+        premiumSquares[6][12] = PremiumSquares.DOUBLE_LETTER;
+        premiumSquares[8][12] = PremiumSquares.DOUBLE_LETTER;
+    }
+
+    public int getPremiumSquare(int row, int col) {
+        return premiumSquares[row][col];
     }
 
     // Shows the Board in the console ('.' = empty space)
@@ -52,122 +124,83 @@ public class Board {
     // Enters word onto the Board (vertical or horizontal)
     public int enterWord(Tile[] word, int row, int column, boolean horizontal) {
         Tile[][] tempBoard = new Tile[SIZE][SIZE];
-        for (int i = 0; i < SIZE; i++){
-            for (int j = 0; j < SIZE; j++){
+        for (int i = 0; i < SIZE; i++) {
+            for (int j = 0; j < SIZE; j++) {
                 tempBoard[i][j] = grid[i][j];
             }
         }
-        int score = 0;
-        String mainString = "";
-        if (horizontal) {
-            if ((column + word.length) > SIZE) {
-                System.out.println("Word does not fit horizontally.");
-                return -1;
-            }
 
-            for (int i = 0; i < SIZE; i++) {
-                if (tempBoard[row][i] != null && (i < column || i >= (column + word.length))){
-                    score += tempBoard[row][i].getScore();
-                    mainString = mainString.concat(String.valueOf(tempBoard[row][i].getLetter()));
-                } else if (tempBoard[row][i] != null) {
-                    System.out.println("Word overlaps with existing word.");
-                    return -1;
-                } else if (tempBoard[row][i] == null && i < column){
-                    score = 0;
-                    mainString = "";
-                } else if (tempBoard[row][i] == null && i >= (column + word.length)) {
-                    if (dictionary.isWord(mainString)) {
-                        System.out.println(mainString);
-                        grid = tempBoard;
-                        return score;
-                    } else {
-                        System.out.println(mainString + " is not a word");
-                        return -1;
-                    }
-                } else {
-                    tempBoard[row][i] = word[i-column];
-                    mainString = mainString.concat(String.valueOf(tempBoard[row][i].getLetter()));
-                    score += tempBoard[row][i].getScore();
-                    int branchScore = 0;
-                    String branchString = "";
-                    for (int j = 0; j < SIZE; j++) {
-                        if (tempBoard[j][i] != null) {
-                            branchScore += tempBoard[j][i].getScore();
-                            branchString = branchString.concat(String.valueOf(tempBoard[j][i].getLetter()));
-                        } else if (tempBoard[j][i] == null && j < row) {
-                            branchScore = 0;
-                            branchString = "";
-                        } else if (tempBoard[j][i] == null && j > row) {
-                            if (dictionary.isWord(branchString)){
-                                System.out.println(branchString);
-                                score += branchScore;
-                                break;
-                            } else if (branchString.length() <= 1) {
-                                break;
-                            } else {
-                                System.out.println(branchString + " is not a word");
-                                return -1;
-                            }
+        int totalScore = 0;       // Total score for the word
+        int wordMultiplier = 1;   // Multiplier for the entire word
+        boolean newTilePlaced = false; // Tracks if at least one new tile was placed
 
-                        }
-                    }
+        for (int i = 0; i < word.length; i++) {
+            int currentRow = horizontal ? row : row + i;
+            int currentCol = horizontal ? column + i : column;
+
+            // Check if the current position already contains a tile
+            if (grid[currentRow][currentCol] != null) {
+                // Ensure the tile matches the existing one on the board
+                if (grid[currentRow][currentCol].getLetter() != word[i].getLetter()) {
+                    System.out.println("Word overlaps with a conflicting existing word.");
+                    return -1; // Invalid placement
                 }
-            }
-        } else {
-            if ((row + word.length) > SIZE) {
-                System.out.println("Word does not fit vertically.");
-                return -1;
-            }
 
-            for (int i = 0; i < SIZE; i++) {
-                if (tempBoard[i][column] != null && (i < row || i >= (row + word.length))){
-                    score += tempBoard[i][column].getScore();
-                    mainString = mainString.concat(String.valueOf(tempBoard[i][column].getLetter()));
-                } else if (tempBoard[i][column] != null) {
-                    System.out.println("Word overlaps with existing word.");
-                    return -1;
-                } else if (tempBoard[i][column] == null && i < row){
-                    score = 0;
-                    mainString = "";
-                } else if (tempBoard[i][column] == null && i >= (row + word.length)){
-                    if (dictionary.isWord(mainString)) {
-                        System.out.println(mainString);
-                        grid = tempBoard;
-                        return score;
-                    } else {
-                        System.out.println(mainString + " is not a word");
-                        return -1;
-                    }
+                // Add score for the existing tile (no premium applied)
+                totalScore += grid[currentRow][currentCol].getScore();
+            } else {
+                // Place the new tile and calculate its score
+                tempBoard[currentRow][currentCol] = word[i];
+                newTilePlaced = true; // Track that a new tile was placed
+
+                int premium = premiumSquares[currentRow][currentCol];
+                if (premium == PremiumSquares.DOUBLE_LETTER) {
+                    totalScore += word[i].getScore() * 2; // Double letter bonus
+                } else if (premium == PremiumSquares.TRIPLE_LETTER) {
+                    totalScore += word[i].getScore() * 3; // Triple letter bonus
                 } else {
-                    tempBoard[i][column] = word[i-row];
-                    mainString = mainString.concat(String.valueOf(tempBoard[i][column].getLetter()));
-                    score += tempBoard[i][column].getScore();
-                    int branchScore = 0;
-                    String branchString = "";
-                    for (int j = 0; j < SIZE; j++) {
-                        if (tempBoard[i][j] != null) {
-                            branchScore += tempBoard[i][j].getScore();
-                            branchString = branchString.concat(String.valueOf(tempBoard[i][j].getLetter()));
-                        } else if (tempBoard[i][j] == null && j < row) {
-                            branchScore = 0;
-                            branchString = "";
-                        } else if (tempBoard[i][j] == null && j > row) {
-                            if (dictionary.isWord(branchString)){
-                                System.out.println(branchString);
-                                score += branchScore;
-                                break;
-                            } else if (branchString.length() <= 1) {
-                                break;
-                            } else {
-                                System.out.println(branchString + " is not a word");
-                                return -1;
-                            }
+                    totalScore += word[i].getScore(); // Regular score
+                }
 
-                        }
-                    }
+                // Apply word multipliers for new tiles
+                if (premium == PremiumSquares.DOUBLE_WORD) {
+                    wordMultiplier *= 2; // Double word multiplier
+                } else if (premium == PremiumSquares.TRIPLE_WORD) {
+                    wordMultiplier *= 3; // Triple word multiplier
                 }
             }
         }
-        return score;
+
+        // Ensure at least one new tile was placed
+        if (!newTilePlaced) {
+            System.out.println("No new tiles were placed.");
+            return -1; // Invalid move
+        }
+
+        // Apply word multiplier to the total score
+        totalScore *= wordMultiplier;
+
+        // Validate the word using the dictionary
+        if (!dictionary.isWord(getWordString(word))) {
+            System.out.println("The main word is not a valid dictionary word.");
+            return -1; // Invalid word
+        }
+
+        // Commit the word to the board if everything is valid
+        grid = tempBoard;
+
+        return totalScore; // Return the total calculated score
+    }
+
+
+
+
+    private String getWordString(Tile[] word) {
+        StringBuilder wordString = new StringBuilder();
+        for (Tile tile : word) {
+            wordString.append(tile.getLetter());
+        }
+        return wordString.toString();
     }
 }
+

@@ -1,11 +1,14 @@
 public class Tile {
     private char letter;
     private int score;
+    private boolean isBlank;
+
 
     // Constructor
     public Tile(char letter) {
         this.letter = letter;
-        this.score = calculateScore(letter);
+        this.isBlank = (letter == '?');
+        this.score = isBlank ? 0 : calculateScore(letter);
     }
 
     // Calculate score based on the letter value
@@ -30,9 +33,14 @@ public class Tile {
         }
     }
 
-    public void assignWildValue(char letter){
-        this.letter = letter;
+    // Assign value to blank tile
+    public void assignWildValue(char letter) {
+        if (isBlank) {
+            this.letter = letter;
+            System.out.println("Blank tile assigned to: " + letter); // Debug log
+        }
     }
+
 
     // Getter for letter
     public char getLetter() {
@@ -42,5 +50,10 @@ public class Tile {
     // Getter for score
     public int getScore() {
         return score;
+    }
+
+    // Method to check if the tile is blank
+    public boolean isBlank() {
+        return isBlank;
     }
 }
