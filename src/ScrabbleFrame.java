@@ -16,6 +16,7 @@ public class ScrabbleFrame extends JFrame {
     private Boolean rotation;
     private TileBag bag;
     private int passCount;
+    private AILogic ai;
 
     public ScrabbleFrame() {
         super("Scrabble Game");
@@ -30,12 +31,14 @@ public class ScrabbleFrame extends JFrame {
 
         bag = new TileBag();
 
+        ai = new AILogic();
+
         passCount = 0;
 
         // Initialize Players (example with 2 players)
         players = new Player[] {
                 new Player("Player 1"),
-                new Player("Player 2")
+                new Player("bot")
         };
         currentPlayerIndex = 0;
         rotation = true;
@@ -142,8 +145,7 @@ public class ScrabbleFrame extends JFrame {
                 JOptionPane.showMessageDialog(this, players[1].getName() + " wins");
             }
         } else {
-            currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
-            players[currentPlayerIndex].drawHand(bag);
+            nextTurn();
 
             // Update GUI for the next player
             updateRackDisplay();
@@ -176,9 +178,9 @@ public class ScrabbleFrame extends JFrame {
         }
 
         // Switch to the next player
-        currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
-        players[currentPlayerIndex].drawHand(bag);
+        nextTurn();
         passCount = 0;
+
 
         updateRackDisplay();
         JOptionPane.showMessageDialog(this, players[currentPlayerIndex].getName() + "'s turn!");
@@ -210,6 +212,23 @@ public class ScrabbleFrame extends JFrame {
             button.setBackground(Color.RED); // Triple word score square
         } else {
             button.setBackground(Color.WHITE); // Normal square
+        }
+    }
+
+    private void nextTurn(){
+        currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
+        players[currentPlayerIndex].drawHand(bag);
+        updateBoardGUI();
+        updateRackDisplay();
+        if (players[currentPlayerIndex].isAI()){
+            int score = ai.AIMove(players[currentPlayerIndex], board);
+            if (score == -1) {
+                pass();
+            } else {
+                passCount = 0;
+                players[currentPlayerIndex].addScore(score);
+                nextTurn();
+            }
         }
     }
 

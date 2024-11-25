@@ -4,6 +4,8 @@
  * and starting the game loop through GameLogic.
  */
 
+import javax.swing.*;
+import java.util.Objects;
 import java.util.Scanner;
 
 public class Game {
