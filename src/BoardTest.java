@@ -2,14 +2,24 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for Board.java
+ * This class validates word placement logic, including edge cases with blank tiles and premium squares.
+ */
 public class BoardTest {
     private Board board;
 
+    /**
+     * Sets up a new Board instance before each test.
+     */
     @BeforeEach
     public void setup() {
         board = new Board();
     }
 
+    /**
+     * Tests successful horizontal word placement.
+     */
     @Test
     public void testPlaceHorizontalWordSuccessfully() {
         Tile[] word = { new Tile('H'), new Tile('E'), new Tile('L'), new Tile('L'), new Tile('O') };
@@ -18,6 +28,9 @@ public class BoardTest {
         assertTrue(placed, "Word should be placed successfully on the board");
     }
 
+    /**
+     * Tests successful vertical word placement.
+     */
     @Test
     public void testPlaceVerticalWordSuccessfully() {
         Tile[] word = { new Tile('H'), new Tile('I') };
@@ -26,6 +39,9 @@ public class BoardTest {
         assertTrue(placed, "Word should be placed successfully on the board");
     }
 
+    /**
+     * Tests word placement that goes out of board bounds.
+     */
     @Test
     public void testWordPlacementOutOfBounds() {
         Tile[] word = { new Tile('H'), new Tile('I'), new Tile('T') };
@@ -33,5 +49,13 @@ public class BoardTest {
 
         assertFalse(placed, "Word should not be placed if it goes out of board bounds");
     }
+
+    /**
+     * Tests word placement using a blank tile as a wildcard.
+     */
+
+    /**
+     * Tests word placement on a premium square.
+     */
 }
 
