@@ -66,5 +66,12 @@ public class BoardTest {
     /**
      * Tests word placement on a premium square.
      */
+    @Test
+    public void testPremiumSquarePlacement() {
+        Tile[] word = { new Tile('C'), new Tile('A'), new Tile('T') };
+        int score = board.enterWord(word, 5, 5, true); // Triple word bonus
+
+        assertEquals(11, score, "Score should include the triple word bonus for 'CAT'");
+    }
 }
 
