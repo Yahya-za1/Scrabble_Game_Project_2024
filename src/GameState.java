@@ -36,7 +36,9 @@ public class GameState implements Serializable {
         for (int i = 0; i < original.length; i++) {
             for (int j = 0; j < original[i].length; j++) {
                 if (original[i][j] != null) {
-                    copy[i][j] = new Tile(original[i][j].getLetter(), original[i][j].getScore());
+                    copy[i][j] = new Tile(original[i][j]); // Use a copy constructor
+                } else {
+                    copy[i][j] = null;
                 }
             }
         }
