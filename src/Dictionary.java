@@ -5,7 +5,7 @@
 import java.util.*;
 import java.io.*;
 
-public class Dictionary {
+public class Dictionary implements Serializable {
     // Attributes
     Set<String> words; // A set containing all valid words.
 

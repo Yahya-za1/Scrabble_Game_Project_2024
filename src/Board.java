@@ -2,13 +2,14 @@
  * Class Author: Salim Habbal
  */
 
+import java.io.Serializable;
 import java.util.Arrays;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import org.w3c.dom.*;
 import java.io.File;
 
-public class Board {
+public class Board implements Serializable {
     // Constant for size of the board
     private static final int SIZE = 15;
 
@@ -260,8 +261,6 @@ public class Board {
             System.err.println("Error loading custom board: " + e.getMessage());
         }
     }
-
-
 
 
 

@@ -14,7 +14,7 @@ public class ScrabbleFrame extends JFrame {
     private JLabel rackLabel;
     private Board board;
     private JTextField wordField;
-    private JButton directButton, passButton, undoButton, redoButton;
+    private JButton directButton, passButton, saveButton, loadButton, undoButton, redoButton;
     private Player[] players;
     private int currentPlayerIndex;
     private Boolean rotation;
@@ -22,6 +22,8 @@ public class ScrabbleFrame extends JFrame {
     private int passCount;
     private AILogic ai;
     private GameLogic gameLogic; // Reference to GameLogic for undo/redo
+
+
 
     public ScrabbleFrame() {
         super("Scrabble Game");
@@ -48,6 +50,10 @@ public class ScrabbleFrame extends JFrame {
         currentPlayerIndex = 0;
         rotation = true;
         gameLogic = new GameLogic(new String[] {"Player 1", "bot"}); // GameLogic setup
+
+
+
+
 
         // Create Main Panel for the Board
         JPanel boardPanel = new JPanel(new GridLayout(BOARD_SIZE, BOARD_SIZE));
@@ -127,6 +133,26 @@ public class ScrabbleFrame extends JFrame {
             }
         });
         rackPanel.add(redoButton);
+
+        //add save button
+        saveButton = new JButton("save");
+        saveButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                save();
+            }
+        });
+        rackPanel.add(saveButton);
+
+        //add load button
+        loadButton = new JButton("load");
+        loadButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                load();
+            }
+        });
+        rackPanel.add(loadButton);
 
         this.add(boardPanel, BorderLayout.CENTER);
         this.add(rackPanel, BorderLayout.SOUTH);
@@ -323,6 +349,34 @@ public class ScrabbleFrame extends JFrame {
         }
     }
 
+
+    public void save(){
+        try {
+            saveData data = new saveData(bag, players, currentPlayerIndex, board);
+            String filePath = JOptionPane.showInputDialog("Enter the file address to save to:");
+            data.save(filePath);
+        } catch (Exception e){
+            JOptionPane.showMessageDialog(this, "save failed: " + e.toString(),
+                    "error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    public void load () {
+        saveData data = null;
+        try {
+            String filePath = JOptionPane.showInputDialog("Enter the file address to load from:");
+            data = saveData.load(filePath);
+            this.bag = data.getBag();
+            this.players = data.getPlayers();
+            this.currentPlayerIndex = data.getCurrentPlayerIndex();
+            this.board = data.getBoard();
+            updateBoardGUI();
+            updateRackDisplay();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "load failed: " + e.toString(),
+                    "error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
 
     // Main method for launching the GUI
     public static void main(String[] args) {

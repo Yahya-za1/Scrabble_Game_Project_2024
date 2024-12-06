@@ -1,11 +1,12 @@
 
 import javax.swing.*;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-public class Player {
+public class Player implements Serializable {
     private String name;
     private List<Tile> tiles;
     private int score;  // Tracks the player's score

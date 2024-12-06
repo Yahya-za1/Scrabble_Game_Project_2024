@@ -1,4 +1,6 @@
-public class Tile {
+import java.io.Serializable;
+
+public class Tile implements Serializable {
     private char letter;
     private int score;
     private boolean isBlank;

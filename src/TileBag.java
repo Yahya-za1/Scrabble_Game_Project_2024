@@ -1,8 +1,9 @@
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class TileBag {
+public class TileBag implements Serializable {
     List<Tile> Tiles;
 
     public TileBag() {
