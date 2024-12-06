@@ -7,10 +7,6 @@ public class GameState implements Serializable {
 
     /**
      * Constructor to initialize the game state.
-     *
-     * @param boardState   The state of the board as a 2D array of Tiles.
-     * @param players      An array of players and their current state.
-     * @param currentPlayer The index of the current player.
      */
     public GameState(Tile[][] boardState, Player[] players, int currentPlayer) {
         this.boardState = deepCopyBoard(boardState);
@@ -19,11 +15,11 @@ public class GameState implements Serializable {
     }
 
     public Tile[][] getBoardState() {
-        return boardState;
+        return deepCopyBoard(boardState); // Return a copy of the board state
     }
 
     public Player[] getPlayers() {
-        return players;
+        return deepCopyPlayers(players); // Return a copy of the players
     }
 
     public int getCurrentPlayer() {
