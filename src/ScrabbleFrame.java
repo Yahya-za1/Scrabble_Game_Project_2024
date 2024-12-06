@@ -10,13 +10,14 @@ public class ScrabbleFrame extends JFrame {
     private JLabel rackLabel;
     private Board board;
     private JTextField wordField;
-    private JButton directButton, passButton;
+    private JButton directButton, passButton, undoButton, redoButton;
     private Player[] players;
     private int currentPlayerIndex;
     private Boolean rotation;
     private TileBag bag;
     private int passCount;
     private AILogic ai;
+    private GameLogic gameLogic; // Reference to GameLogic for undo/redo
 
     public ScrabbleFrame() {
         super("Scrabble Game");
@@ -42,6 +43,7 @@ public class ScrabbleFrame extends JFrame {
         };
         currentPlayerIndex = 0;
         rotation = true;
+        gameLogic = new GameLogic(new String[] {"Player 1", "bot"}); // GameLogic setup
 
         // Create Main Panel for the Board
         JPanel boardPanel = new JPanel(new GridLayout(BOARD_SIZE, BOARD_SIZE));
@@ -92,10 +94,52 @@ public class ScrabbleFrame extends JFrame {
         });
         rackPanel.add(passButton);
 
+        // Add Undo Button
+        undoButton = new JButton("Undo");
+        undoButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                undoMove();
+            }
+        });
+        rackPanel.add(undoButton);
+
+        // Add Redo Button
+        redoButton = new JButton("Redo");
+        redoButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                redoMove();
+            }
+        });
+        rackPanel.add(redoButton);
+
         this.add(boardPanel, BorderLayout.CENTER);
         this.add(rackPanel, BorderLayout.SOUTH);
         createSampleTiles();
         this.setVisible(true);
+    }
+
+    // Undo the last move
+    private void undoMove() {
+        if (gameLogic.undo()) {
+            updateBoardGUI();
+            updateRackDisplay();
+            JOptionPane.showMessageDialog(this, "Undo successful!");
+        } else {
+            JOptionPane.showMessageDialog(this, "No moves to undo!");
+        }
+    }
+
+    // Redo the last undone move
+    private void redoMove() {
+        if (gameLogic.redo()) {
+            updateBoardGUI();
+            updateRackDisplay();
+            JOptionPane.showMessageDialog(this, "Redo successful!");
+        } else {
+            JOptionPane.showMessageDialog(this, "No moves to redo!");
+        }
     }
 
     // Sample method to add a word to the board and update the GUI
