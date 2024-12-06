@@ -123,6 +123,8 @@ public class ScrabbleFrame extends JFrame {
     // Undo the last move
     private void undoMove() {
         if (gameLogic.undo()) {
+            board.setBoard(gameLogic.getBoard().getGrid()); // Update the board with the restored state
+            players = gameLogic.getPlayers(); // Update players, including their tiles
             updateBoardGUI();
             updateRackDisplay();
             JOptionPane.showMessageDialog(this, "Undo successful!");
@@ -134,6 +136,8 @@ public class ScrabbleFrame extends JFrame {
     // Redo the last undone move
     private void redoMove() {
         if (gameLogic.redo()) {
+            board.setBoard(gameLogic.getBoard().getGrid()); // Update the board with the restored state
+            players = gameLogic.getPlayers(); // Update players, including their tiles
             updateBoardGUI();
             updateRackDisplay();
             JOptionPane.showMessageDialog(this, "Redo successful!");
@@ -181,6 +185,9 @@ public class ScrabbleFrame extends JFrame {
     }
 
     private void pass() {
+        // Save the state before passing
+        gameLogic.saveState();
+
         passCount += 1;
         if (passCount == 4) {
             if (players[0].getScore() > players[1].getScore()) {
@@ -200,6 +207,9 @@ public class ScrabbleFrame extends JFrame {
     // Handles ending the turn
     private void handleEndTurn(int x, int y) {
         Player currentPlayer = players[currentPlayerIndex];
+
+        // Save the state before modifying it
+        gameLogic.saveState();
 
         Tile[] word = currentPlayer.getTilesForWord(wordField.getText());
         int row = x, col = y;

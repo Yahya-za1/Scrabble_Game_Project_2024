@@ -290,4 +290,12 @@ public class GameLogic {
         return totalScore * wordMultiplier;
     }
 
+    public Board getBoard() {
+        return board;
+    }
+
+    public Player[] getPlayers() {
+        return players;
+    }
+
 }
