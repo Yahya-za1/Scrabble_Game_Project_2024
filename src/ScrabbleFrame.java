@@ -14,7 +14,7 @@ public class ScrabbleFrame extends JFrame {
     private JLabel rackLabel;
     private Board board;
     private JTextField wordField;
-    private JButton directButton, passButton, saveButton, loadButton, undoButton, redoButton;
+    private JButton directButton, passButton, undoButton, redoButton;
     private Player[] players;
     private int currentPlayerIndex;
     private Boolean rotation;
@@ -23,6 +23,9 @@ public class ScrabbleFrame extends JFrame {
     private AILogic ai;
     private GameLogic gameLogic; // Reference to GameLogic for undo/redo
 
+    private JMenuBar mb;
+    private JMenu saveMenu;
+    private JMenuItem saveButton, loadButton;
 
 
     public ScrabbleFrame() {
@@ -51,9 +54,30 @@ public class ScrabbleFrame extends JFrame {
         rotation = true;
         gameLogic = new GameLogic(new String[] {"Player 1", "bot"}); // GameLogic setup
 
+        mb = new JMenuBar();
+        setJMenuBar(mb);
+        saveMenu = new JMenu("save/load");
+        mb.add(saveMenu);
 
+        //add save button
+        saveButton = new JMenuItem("save");
+        saveButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                save();
+            }
+        });
+        saveMenu.add(saveButton);
 
-
+        //add load button
+        loadButton = new JMenuItem("load");
+        loadButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                load();
+            }
+        });
+        saveMenu.add(loadButton);
 
         // Create Main Panel for the Board
         JPanel boardPanel = new JPanel(new GridLayout(BOARD_SIZE, BOARD_SIZE));
@@ -134,25 +158,7 @@ public class ScrabbleFrame extends JFrame {
         });
         rackPanel.add(redoButton);
 
-        //add save button
-        saveButton = new JButton("save");
-        saveButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                save();
-            }
-        });
-        rackPanel.add(saveButton);
 
-        //add load button
-        loadButton = new JButton("load");
-        loadButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                load();
-            }
-        });
-        rackPanel.add(loadButton);
 
         this.add(boardPanel, BorderLayout.CENTER);
         this.add(rackPanel, BorderLayout.SOUTH);
