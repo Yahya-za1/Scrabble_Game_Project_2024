@@ -1,7 +1,8 @@
-/**
- * Class Author: Salim Habbal
- */
 
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import org.w3c.dom.*;
+import java.io.File;
 import java.util.Arrays;
 
 public class Board {
@@ -17,18 +18,6 @@ public class Board {
 
     public Tile[][] getGrid() {
         return grid;
-    }
-
-    public void setBoard(Tile[][] newBoard) {
-        for (int i = 0; i < newBoard.length; i++) {
-            for (int j = 0; j < newBoard[i].length; j++) {
-                if (newBoard[i][j] != null) {
-                    grid[i][j] = new Tile(newBoard[i][j]); // Use a copy constructor
-                } else {
-                    grid[i][j] = null;
-                }
-            }
-        }
     }
 
     // Creates Board with empty spaces
@@ -135,6 +124,12 @@ public class Board {
 
     // Enters word onto the Board (vertical or horizontal)
     public int enterWord(Tile[] word, int row, int column, boolean horizontal) {
+        // Log the word being attempted
+        String placedWord = getWordString(word);
+        System.out.println("Attempting to place the word: " + placedWord +
+                " at row: " + row + ", column: " + column +
+                ", orientation: " + (horizontal ? "Horizontal" : "Vertical"));
+
         Tile[][] tempBoard = new Tile[SIZE][SIZE];
         for (int i = 0; i < SIZE; i++) {
             for (int j = 0; j < SIZE; j++) {
@@ -149,6 +144,8 @@ public class Board {
         for (int i = 0; i < word.length; i++) {
             int currentRow = horizontal ? row : row + i;
             int currentCol = horizontal ? column + i : column;
+            System.out.println("Placing tile: " + word[i].getLetter() +
+                    " at row: " + currentRow + ", column: " + currentCol);
 
             // Check if the current position already contains a tile
             if (grid[currentRow][currentCol] != null) {
@@ -157,18 +154,24 @@ public class Board {
                     System.out.println("Word overlaps with a conflicting existing word.");
                     return -1; // Invalid placement
                 }
+                System.out.println("Tile matches existing letter. Adding its score.");
+
 
                 // Add score for the existing tile (no premium applied)
                 totalScore += grid[currentRow][currentCol].getScore();
             } else {
                 // Place the new tile and calculate its score
+                System.out.println("Placing new tile.");
+
                 tempBoard[currentRow][currentCol] = word[i];
                 newTilePlaced = true; // Track that a new tile was placed
 
                 int premium = premiumSquares[currentRow][currentCol];
                 if (premium == PremiumSquares.DOUBLE_LETTER) {
+                    System.out.println("Double Letter bonus applied.");
                     totalScore += word[i].getScore() * 2; // Double letter bonus
                 } else if (premium == PremiumSquares.TRIPLE_LETTER) {
+                    System.out.println("Triple Letter bonus applied.");
                     totalScore += word[i].getScore() * 3; // Triple letter bonus
                 } else {
                     totalScore += word[i].getScore(); // Regular score
@@ -176,8 +179,10 @@ public class Board {
 
                 // Apply word multipliers for new tiles
                 if (premium == PremiumSquares.DOUBLE_WORD) {
+                    System.out.println("Double Word bonus applied.");
                     wordMultiplier *= 2; // Double word multiplier
                 } else if (premium == PremiumSquares.TRIPLE_WORD) {
+                    System.out.println("Triple Word bonus applied.");
                     wordMultiplier *= 3; // Triple word multiplier
                 }
             }
@@ -185,7 +190,7 @@ public class Board {
 
         // Ensure at least one new tile was placed
         if (!newTilePlaced) {
-            System.out.println("No new tiles were placed.");
+            System.out.println("Cannot place word: No new tiles were placed.");
             return -1; // Invalid move
         }
 
@@ -194,12 +199,13 @@ public class Board {
 
         // Validate the word using the dictionary
         if (!dictionary.isWord(getWordString(word))) {
-            System.out.println("The main word is not a valid dictionary word.");
+            System.out.println("Cannot place word: The word '" + placedWord + "' is not a valid dictionary word.");
             return -1; // Invalid word
         }
 
         // Commit the word to the board if everything is valid
         grid = tempBoard;
+        System.out.println("Word '" + placedWord + "' placed successfully! Total score: " + totalScore);
 
         return totalScore; // Return the total calculated score
     }
@@ -214,5 +220,59 @@ public class Board {
         }
         return wordString.toString();
     }
+    public void loadCustomBoard(String filePath) {
+        try {
+            // Parse the XML file
+            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+            DocumentBuilder builder = factory.newDocumentBuilder();
+            Document document = builder.parse(new File(filePath));
+
+            // Validate and parse board size
+            NodeList sizeNodes = document.getElementsByTagName("size");
+            int size = Integer.parseInt(sizeNodes.item(0).getTextContent());
+            if (size != SIZE) {
+                throw new IllegalArgumentException("Invalid board size: Expected " + SIZE);
+            }
+
+            // Reset premiumSquares to default (NONE)
+            for (int row = 0; row < SIZE; row++) {
+                for (int col = 0; col < SIZE; col++) {
+                    premiumSquares[row][col] = PremiumSquares.NONE;
+                }
+            }
+
+            // Parse premium square configurations
+            NodeList squareNodes = document.getElementsByTagName("square");
+            for (int i = 0; i < squareNodes.getLength(); i++) {
+                Element square = (Element) squareNodes.item(i);
+
+                int row = Integer.parseInt(square.getAttribute("row"));
+                int col = Integer.parseInt(square.getAttribute("col"));
+                String type = square.getAttribute("type");
+
+                // Validate square type
+                int premiumType = switch (type) {
+                    case "TRIPLE_WORD" -> PremiumSquares.TRIPLE_WORD;
+                    case "DOUBLE_WORD" -> PremiumSquares.DOUBLE_WORD;
+                    case "TRIPLE_LETTER" -> PremiumSquares.TRIPLE_LETTER;
+                    case "DOUBLE_LETTER" -> PremiumSquares.DOUBLE_LETTER;
+                    default -> throw new IllegalArgumentException("Invalid square type: " + type);
+                };
+
+                // Validate coordinates
+                if (row < 0 || row >= SIZE || col < 0 || col >= SIZE) {
+                    throw new IllegalArgumentException("Invalid square coordinates: row=" + row + ", col=" + col);
+                }
+
+                // Assign premium type
+                premiumSquares[row][col] = premiumType;
+            }
+
+            System.out.println("Custom board loaded successfully.");
+        } catch (Exception e) {
+            System.err.println("Error loading custom board: " + e.getMessage());
+        }
+    }
+
 }
 
