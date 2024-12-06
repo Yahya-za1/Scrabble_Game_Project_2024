@@ -6,6 +6,7 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 import java.io.File;
 
 
+
 public class ScrabbleFrame extends JFrame {
     private static final int BOARD_SIZE = 15; // Size of the Scrabble board
     private JButton[][] boardButtons;
@@ -13,13 +14,14 @@ public class ScrabbleFrame extends JFrame {
     private JLabel rackLabel;
     private Board board;
     private JTextField wordField;
-    private JButton directButton, passButton;
+    private JButton directButton, passButton, undoButton, redoButton;
     private Player[] players;
     private int currentPlayerIndex;
     private Boolean rotation;
     private TileBag bag;
     private int passCount;
     private AILogic ai;
+    private GameLogic gameLogic; // Reference to GameLogic for undo/redo
 
     public ScrabbleFrame() {
         super("Scrabble Game");
@@ -45,6 +47,7 @@ public class ScrabbleFrame extends JFrame {
         };
         currentPlayerIndex = 0;
         rotation = true;
+        gameLogic = new GameLogic(new String[] {"Player 1", "bot"}); // GameLogic setup
 
         // Create Main Panel for the Board
         JPanel boardPanel = new JPanel(new GridLayout(BOARD_SIZE, BOARD_SIZE));
@@ -74,6 +77,16 @@ public class ScrabbleFrame extends JFrame {
         rackPanel.add(scoreLabel);
         rackPanel.add(rackLabel);
 
+        // Add "Load Board" button
+        JButton loadBoardButton = new JButton("Load Board");
+        loadBoardButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                loadCustomBoard();
+            }
+        });
+        rackPanel.add(loadBoardButton);
+
         // Create and add "End Turn" button
         wordField = new JTextField(7);
         rackPanel.add(wordField);
@@ -94,23 +107,59 @@ public class ScrabbleFrame extends JFrame {
             }
         });
         rackPanel.add(passButton);
-        // Add "Load Board" button
-        JButton loadBoardButton = new JButton("Load Board");
-        loadBoardButton.addActionListener(new ActionListener() {
+
+        // Add Undo Button
+        undoButton = new JButton("Undo");
+        undoButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                loadCustomBoard();
+                undoMove();
             }
         });
-        rackPanel.add(loadBoardButton);
+        rackPanel.add(undoButton);
 
-
-
+        // Add Redo Button
+        redoButton = new JButton("Redo");
+        redoButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                redoMove();
+            }
+        });
+        rackPanel.add(redoButton);
 
         this.add(boardPanel, BorderLayout.CENTER);
         this.add(rackPanel, BorderLayout.SOUTH);
         createSampleTiles();
         this.setVisible(true);
+    }
+
+    // Undo the last move
+    private void undoMove() {
+        if (gameLogic.undo()) {
+            board.setBoard(gameLogic.getBoard().getGrid()); // Update the board with the restored state
+            players = gameLogic.getPlayers(); // Update players, including their tiles
+            currentPlayerIndex = gameLogic.getCurrentPlayer();
+            updateBoardGUI();
+            updateRackDisplay();
+            JOptionPane.showMessageDialog(this, "Undo successful!");
+        } else {
+            JOptionPane.showMessageDialog(this, "No moves to undo!");
+        }
+    }
+
+    // Redo the last undone move
+    private void redoMove() {
+        if (gameLogic.redo()) {
+            board.setBoard(gameLogic.getBoard().getGrid()); // Update the board with the restored state
+            players = gameLogic.getPlayers(); // Update players, including their tiles
+            currentPlayerIndex = gameLogic.getCurrentPlayer();
+            updateBoardGUI();
+            updateRackDisplay();
+            JOptionPane.showMessageDialog(this, "Redo successful!");
+        } else {
+            JOptionPane.showMessageDialog(this, "No moves to redo!");
+        }
     }
 
     // Sample method to add a word to the board and update the GUI
@@ -152,6 +201,9 @@ public class ScrabbleFrame extends JFrame {
     }
 
     private void pass() {
+        // Save the state before passing
+        gameLogic.saveState();
+
         passCount += 1;
         if (passCount == 4) {
             if (players[0].getScore() > players[1].getScore()) {
@@ -171,6 +223,9 @@ public class ScrabbleFrame extends JFrame {
     // Handles ending the turn
     private void handleEndTurn(int x, int y) {
         Player currentPlayer = players[currentPlayerIndex];
+
+        // Save the state before modifying it
+        gameLogic.saveState();
 
         Tile[] word = currentPlayer.getTilesForWord(wordField.getText());
         int row = x, col = y;
