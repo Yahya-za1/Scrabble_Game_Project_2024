@@ -1,9 +1,12 @@
+/**
+ * Class Author: Salim Habbal
+ */
 
+import java.util.Arrays;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import org.w3c.dom.*;
 import java.io.File;
-import java.util.Arrays;
 
 public class Board {
     // Constant for size of the board
@@ -18,6 +21,18 @@ public class Board {
 
     public Tile[][] getGrid() {
         return grid;
+    }
+
+    public void setBoard(Tile[][] newBoard) {
+        for (int i = 0; i < newBoard.length; i++) {
+            for (int j = 0; j < newBoard[i].length; j++) {
+                if (newBoard[i][j] != null) {
+                    grid[i][j] = new Tile(newBoard[i][j]); // Use a copy constructor
+                } else {
+                    grid[i][j] = null;
+                }
+            }
+        }
     }
 
     // Creates Board with empty spaces
@@ -124,12 +139,6 @@ public class Board {
 
     // Enters word onto the Board (vertical or horizontal)
     public int enterWord(Tile[] word, int row, int column, boolean horizontal) {
-        // Log the word being attempted
-        String placedWord = getWordString(word);
-        System.out.println("Attempting to place the word: " + placedWord +
-                " at row: " + row + ", column: " + column +
-                ", orientation: " + (horizontal ? "Horizontal" : "Vertical"));
-
         Tile[][] tempBoard = new Tile[SIZE][SIZE];
         for (int i = 0; i < SIZE; i++) {
             for (int j = 0; j < SIZE; j++) {
@@ -144,8 +153,6 @@ public class Board {
         for (int i = 0; i < word.length; i++) {
             int currentRow = horizontal ? row : row + i;
             int currentCol = horizontal ? column + i : column;
-            System.out.println("Placing tile: " + word[i].getLetter() +
-                    " at row: " + currentRow + ", column: " + currentCol);
 
             // Check if the current position already contains a tile
             if (grid[currentRow][currentCol] != null) {
@@ -154,24 +161,18 @@ public class Board {
                     System.out.println("Word overlaps with a conflicting existing word.");
                     return -1; // Invalid placement
                 }
-                System.out.println("Tile matches existing letter. Adding its score.");
-
 
                 // Add score for the existing tile (no premium applied)
                 totalScore += grid[currentRow][currentCol].getScore();
             } else {
                 // Place the new tile and calculate its score
-                System.out.println("Placing new tile.");
-
                 tempBoard[currentRow][currentCol] = word[i];
                 newTilePlaced = true; // Track that a new tile was placed
 
                 int premium = premiumSquares[currentRow][currentCol];
                 if (premium == PremiumSquares.DOUBLE_LETTER) {
-                    System.out.println("Double Letter bonus applied.");
                     totalScore += word[i].getScore() * 2; // Double letter bonus
                 } else if (premium == PremiumSquares.TRIPLE_LETTER) {
-                    System.out.println("Triple Letter bonus applied.");
                     totalScore += word[i].getScore() * 3; // Triple letter bonus
                 } else {
                     totalScore += word[i].getScore(); // Regular score
@@ -179,10 +180,8 @@ public class Board {
 
                 // Apply word multipliers for new tiles
                 if (premium == PremiumSquares.DOUBLE_WORD) {
-                    System.out.println("Double Word bonus applied.");
                     wordMultiplier *= 2; // Double word multiplier
                 } else if (premium == PremiumSquares.TRIPLE_WORD) {
-                    System.out.println("Triple Word bonus applied.");
                     wordMultiplier *= 3; // Triple word multiplier
                 }
             }
@@ -190,7 +189,7 @@ public class Board {
 
         // Ensure at least one new tile was placed
         if (!newTilePlaced) {
-            System.out.println("Cannot place word: No new tiles were placed.");
+            System.out.println("No new tiles were placed.");
             return -1; // Invalid move
         }
 
@@ -199,26 +198,14 @@ public class Board {
 
         // Validate the word using the dictionary
         if (!dictionary.isWord(getWordString(word))) {
-            System.out.println("Cannot place word: The word '" + placedWord + "' is not a valid dictionary word.");
+            System.out.println("The main word is not a valid dictionary word.");
             return -1; // Invalid word
         }
 
         // Commit the word to the board if everything is valid
         grid = tempBoard;
-        System.out.println("Word '" + placedWord + "' placed successfully! Total score: " + totalScore);
 
         return totalScore; // Return the total calculated score
-    }
-
-
-
-
-    private String getWordString(Tile[] word) {
-        StringBuilder wordString = new StringBuilder();
-        for (Tile tile : word) {
-            wordString.append(tile.getLetter());
-        }
-        return wordString.toString();
     }
     public void loadCustomBoard(String filePath) {
         try {
@@ -274,5 +261,16 @@ public class Board {
         }
     }
 
+
+
+
+
+    private String getWordString(Tile[] word) {
+        StringBuilder wordString = new StringBuilder();
+        for (Tile tile : word) {
+            wordString.append(tile.getLetter());
+        }
+        return wordString.toString();
+    }
 }
 
