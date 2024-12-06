@@ -10,6 +10,11 @@ public class Tile {
         this.isBlank = (letter == '?');
         this.score = isBlank ? 0 : calculateScore(letter);
     }
+    // constructor
+    public Tile(Tile other) {
+        this.letter = other.letter;
+        this.score = other.score;
+    }
 
     // Calculate score based on the letter value
     private int calculateScore(char letter) {

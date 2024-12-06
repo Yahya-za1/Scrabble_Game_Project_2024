@@ -19,6 +19,18 @@ public class Board {
         return grid;
     }
 
+    public void setBoard(Tile[][] newBoard) {
+        for (int i = 0; i < newBoard.length; i++) {
+            for (int j = 0; j < newBoard[i].length; j++) {
+                if (newBoard[i][j] != null) {
+                    grid[i][j] = new Tile(newBoard[i][j]); // Use a copy constructor
+                } else {
+                    grid[i][j] = null;
+                }
+            }
+        }
+    }
+
     // Creates Board with empty spaces
     public Board() {
         grid = new Tile[SIZE][SIZE];

@@ -23,6 +23,17 @@ public class Player {
         }
     }
 
+    // Constructor for undo/redo
+    public Player(Player original) {
+        this.name = original.name;
+        this.score = original.score;
+        this.isAI = original.isAI;
+        this.tiles = new ArrayList<>();
+        for (Tile tile : original.tiles) {
+            this.tiles.add(new Tile(tile)); // Deep copy of tiles
+        }
+    }
+
     //checks whether player is human or not
     public boolean isAI() {
         return isAI;
@@ -37,7 +48,6 @@ public class Player {
         return display.toString().trim();
     }
 
-    // Converts a word to an array of Tiles if possible
     // Converts a word to an array of Tiles if possible
     public Tile[] getTilesForWord(String word) {
         List<Tile> result = new ArrayList<>();

@@ -3,6 +3,7 @@
  */
 import java.util.Objects;
 import java.util.Scanner;
+import java.util.Stack;
 
 public class GameLogic {
     private Board board;
@@ -11,6 +12,8 @@ public class GameLogic {
     private int currentPlayer;
     private int numpasses; //game ends if both players pass twice
     private AILogic aiLogic;
+    private Stack<GameState> undoStack; // Stack to store game states for undo
+    private Stack<GameState> redoStack; // Stack to store game states for redo
 
     // Sets up the game.
     public GameLogic(String[] playerNames) {
@@ -24,6 +27,8 @@ public class GameLogic {
         currentPlayer = 0;  // Start with the first player
         numpasses = 0;
         aiLogic = new AILogic();
+        undoStack = new Stack<>();
+        redoStack = new Stack<>();
     }
 
     // Starts the game
@@ -43,6 +48,24 @@ public class GameLogic {
             if (!player.isAI()) {
                 System.out.println("human turn");
                 String input = scanner.nextLine();
+
+                if (input.equalsIgnoreCase("undo")) {
+                    if (!undo()) {
+                        System.out.println("No moves to undo!");
+                    } else {
+                        System.out.println("Undo successful.");
+                    }
+                    continue;
+                }
+
+                if (input.equalsIgnoreCase("redo")) {
+                    if (!redo()) {
+                        System.out.println("No moves to redo!");
+                    } else {
+                        System.out.println("Redo successful.");
+                    }
+                    continue;
+                }
 
                 if (input.equalsIgnoreCase("pass")) {
                     numpasses += 1;
@@ -93,6 +116,14 @@ public class GameLogic {
                         }
                     }
                 }
+                // Create tiles from the input word
+                if (wordTiles == null) {
+                    System.out.println("You don't have the tiles to form this word. Try again.");
+                    continue;
+                }
+
+
+                saveState(); // Save the current state before making a move
 
                 int turnScore = board.enterWord(wordTiles, row, column, horizontal);
                 if (wordTiles != null && turnScore != -1) {
@@ -131,6 +162,61 @@ public class GameLogic {
 
     //ends the game for when neither player moves for 4 turns
     private void endGame(){
+        System.out.println("Game Over! Final Scores:");
+        Player winner = players[0];
+        for (Player player : players) {
+            System.out.println(player.getName() + ": " + player.getScore());
+            if (player.getScore() > winner.getScore()) {
+                winner = player;
+            }
+        }
+        System.out.println("Winner: " + winner.getName() + " with " + winner.getScore() + " points!");
+        System.exit(0); // Exit the program
+    }
+
+    // Saves the current state to the undo stack
+    public void saveState() {
+        if (!undoStack.isEmpty()) {
+            GameState lastState = undoStack.peek();
+            if (lastState.equals(new GameState(board.getGrid(), players, currentPlayer))) {
+                return; // Skip saving duplicate states
+            }
+        }
+        undoStack.push(new GameState(board.getGrid(), players, currentPlayer));
+        redoStack.clear(); // Clear redo stack on new action
+    }
+
+    // Undoes the last move
+    public boolean undo() {
+        if (!undoStack.isEmpty()) {
+            redoStack.push(new GameState(board.getGrid(), players, currentPlayer));
+            GameState previousState = undoStack.pop();
+            System.out.println("Undoing last move...");
+            restoreState(previousState);
+            return true;
+        }
+        System.out.println("No moves to undo.");
+        return false;
+    }
+
+    // Redoes the last undone move
+    public boolean redo() {
+        if (!redoStack.isEmpty()) {
+            undoStack.push(new GameState(board.getGrid(), players, currentPlayer));
+            GameState nextState = redoStack.pop();
+            System.out.println("Redoing last move...");
+            restoreState(nextState);
+            return true;
+        }
+        System.out.println("No moves to redo.");
+        return false;
+    }
+
+    // Restores a given game state
+    private void restoreState(GameState state) {
+        board.setBoard(state.getBoardState());
+        players = state.getPlayers();
+        currentPlayer = state.getCurrentPlayer();
     }
 
     // Helper method to create tiles from a word (each letter will be converted to a Tile)
