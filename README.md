@@ -1,65 +1,61 @@
 
 
-# **Milestone 3**
+# **Milestone 4**
 
 ## **File Names**
-* **ScrabbleFrame.java:** manages the main JFrame layout for the GUI, with added support for resetting the game, displaying special tiles, and enabling tile swapping.
-* **ScrabbleEvent.java:** handles user interactions, communicates with the game logic, and integrates additional actions like tile swapping, AI moves, and game resets.
-* **ScrabbleView.java:** is responsible for rendering the UI elements such as the game board, player scores, and special tiles, highlighting valid and invalid moves, updating real-time scores, and providing a visual reset option.
-* **GameLogic.java:** manages the game logic, including player turns, tile validation, special tile scoring, AI moves, and board updates, while also tracking the game state to handle end-of-game conditions. 
-* **Player.java:** represents the players, managing their tiles, scores, tile swapping, and AI-specific behaviors.
-* **AILogic.java:** extends the game logic by implementing an AI player, which evaluates possible moves and selects the optimal word based on the current board state and the player's tiles.
-* **Title.java:** defines individual letter tiles used in the game, supporting special scoring tiles such as double and triple letter/word scores.
-* **Board.java:** represents the board, managing tile placement, special tiles, and game grid reset functionality.
-* **Dictionary.java:** validates words using the dictionary and provides word suggestions for AI players.
+* **ScrabbleFrame.java:**  Manages the main JFrame layout for the GUI, now enhanced with support for undo/redo functionality, saving and loading game states, and customizable board layouts.
+* **ScrabbleEvent.java:** Handles user interactions and integrates undo/redo actions, save/load functionality, and board customization logic into the gameplay.
+* **ScrabbleView.java:** Renders the UI elements, now including visual indicators for undo/redo operations and custom board configurations.
+* **GameLogic.java:** Extended to support multiple-level undo/redo, save/load game states using Java Serialization, and dynamically load custom boards based on XML or JSON files.
+* **Player.java:** Represents players, now tracking states for undo/redo functionality and adapting to custom board setups.
+* **AILogic.java:** Works with customized boards and supports AI decisions in saved and loaded game states.
+* **Title.java:** Defines individual letter tiles, now extended to work seamlessly with custom board configurations and serialized states.
+* **Board.java:** Manages tile placement and game state, now supporting custom layouts through XML/JSON parsing, and integrates save/load and undo/redo mechanisms.
+* **Dictionary.java:** Continues to validate words and provide suggestions, ensuring compatibility with game state saving/loading.
 
   
 ## **New Features and Updates**
 
-**GUI Development (View)**
+**Multiple-Level Undo/Redo**
 
-* **Design and Implementation:** The game board layout in ScrabbleFrame was updated to support special tiles, including double and triple letter/word scores, which are visually distinct.
-* **ScrabbleView Enhancements:** Real-time score rendering and visual updates for the board were added, along with drag-and-drop functionality for tiles. Tile placements are now dynamically validated, with valid and invalid moves highlighted, and end-of-game summaries are displayed with final scores and the winner.
-* **Reset Button:** A reset button was added to allow players to restart the game without closing the application.
-* **Feedback and Summaries:** Dialog boxes were added to provide feedback for invalid moves and to display end-of-game summaries.
+Implemented a stack-based system to allow players to undo and redo multiple actions.
+The ScrabbleEvent and GameLogic classes were updated to track game states and support state transitions.
+Visual feedback for undo/redo operations was added in ScrabbleView, ensuring players can easily understand the action history.
 
 
-**Game Controller (Controller)**
+**Save/Load Features**
 
-* **Tile Swapping:** Implemented logic for players to exchange tiles with the bag.
-* **AI Integration:** Added AILogic class to represent AI players, who evaluate possible moves based on their tiles and the dictionary. The AI selects the optimal word to play using AIMove and filters moves dynamically.
-* **Game Reset and Restart:** Functionality was added to reset the game state, including resetting the board, scores, and player hands.
-* **Player Turn Logic:** Player turn handling was enhanced to account for tile swaps, AI moves, and end-of-game conditions.
-* **End of Game Handling:** Logic was added to detect when the game ends, such as when no valid moves remain or all tiles are used. End-of-game dialogs summarizing the results were implemented.
+Game states can now be saved and loaded using Java Serialization, ensuring all critical game data, including board configurations, player tiles, scores, and turn history, are preserved.
+The GUI includes buttons for saving and loading games, with clear instructions for file selection.
+Error handling ensures corrupted or incompatible save files are detected and managed gracefully.
 
   
-**AI Player (AILogic)**
+**Custom Boards**
 
-* **Dictionary Integration:** The AILogic class uses the dictionary to evaluate possible valid words based on the player's tiles.
-* **Optimal Word Selection:** The AI filters the dictionary to exclude words that require letters not in the player's tiles. It sorts possible words based on their length and attempts to play the highest-value word.
-* **Dynamic Evaluation:** The AI dynamically evaluates possible moves after filtering invalid words.
-* **Testing:** The AI logic was tested using sample tile hands and dictionary files to ensure it consistently selects optimal moves.
+Players can now define custom board layouts using XML files.
+Premium squares (e.g., double/triple letter/word scores) can be customized and are dynamically rendered on the board.
+The Board class was updated to parse XML files, validate configurations, and integrate them into gameplay.
+Example XML and JSON configuration files are provided in the resources directory.
   
   
 **Model Unit Testing and Data Validation (Model)**
 
-* **Unit Tests:** Added tests for tile swapping functionality, AI move generation and execution, scoring calculations for special tiles, and reset and restart mechanics.
-* **Bug Fixing:** Fixed issues with adjacency validation and scoring to ensure correct handling of complex word placements.
-* **Testing Coverage:** Extended testing for all new features, including real-time score updates, special tile scoring, and game-ending logic.
-* **Model Updates:** The UML diagrams were updated to reflect the changes to the model, especially with the introduction of the AI integration.
+Undo/Redo: Tests ensure all game states are accurately restored, even during complex gameplay sequences.
+Save/Load: Tests validate that saved files are accurately deserialized, and all gameplay data is correctly restored.
+Custom Boards: Tests verify that XML/JSON parsing is accurate and invalid configurations are gracefully rejected.
 
-**Documentation and UML Updates**
+**Documentation and UML**
 
-* **Updated UML Diagrams:** The UML diagrams now include the new AILogic class and its integration with the Player, Dictionary, and Board components.
+* **UML Diagrams:** The UML diagrams now include the new AILogic class and its integration with the Player, Dictionary, and Board components.
 * **README:** The README file was expanded to highlight these new features and describe enhanced gameplay mechanics.
 * **Design Changes:** Data structures were updated to handle special tile scoring and reset functionality, and player and board interactions were refined for smoother integration of the new features.
   
 ## **Breakdown of Responsibilities**
 
-* Yahya Al Khateeb: Readme, UML diagrams 
-* Salim Habbal: Testing, Bug Fixes
-* Aziz Hamad: Blank Tiles, Premium Squares
-* James Tucker: AI Player Implementation
+* Yahya Al Khateeb: Readme, Testing, Bug Fixes
+* Salim Habbal: Undo/Redo Functionality
+* Aziz Hamad: Custom boards
+* James Tucker: Save/Load Features
 
 
 
