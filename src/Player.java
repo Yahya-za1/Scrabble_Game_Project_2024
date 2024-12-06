@@ -152,4 +152,13 @@ public class Player {
     public int getScore() {
         return score;
     }
+    public void resetHand() {
+        tiles.clear(); // Clear all current tiles
+    }
+
+    public void redrawHand(TileBag bag) {
+        while (tiles.size() < 7) {
+            tiles.add(bag.DrawTile()); // Ensure the hand is refilled up to 7 tiles
+        }
+    }
 }

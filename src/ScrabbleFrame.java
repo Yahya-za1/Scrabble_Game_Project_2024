@@ -125,6 +125,7 @@ public class ScrabbleFrame extends JFrame {
         if (gameLogic.undo()) {
             board.setBoard(gameLogic.getBoard().getGrid()); // Update the board with the restored state
             players = gameLogic.getPlayers(); // Update players, including their tiles
+            currentPlayerIndex = gameLogic.getCurrentPlayer();
             updateBoardGUI();
             updateRackDisplay();
             JOptionPane.showMessageDialog(this, "Undo successful!");
@@ -138,6 +139,7 @@ public class ScrabbleFrame extends JFrame {
         if (gameLogic.redo()) {
             board.setBoard(gameLogic.getBoard().getGrid()); // Update the board with the restored state
             players = gameLogic.getPlayers(); // Update players, including their tiles
+            currentPlayerIndex = gameLogic.getCurrentPlayer();
             updateBoardGUI();
             updateRackDisplay();
             JOptionPane.showMessageDialog(this, "Redo successful!");

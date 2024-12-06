@@ -178,18 +178,18 @@ public class GameLogic {
     public void saveState() {
         if (!undoStack.isEmpty()) {
             GameState lastState = undoStack.peek();
-            if (lastState.equals(new GameState(board.getGrid(), players, currentPlayer))) {
+            if (lastState.equals(new GameState(board.getGrid(), players, currentPlayer, bag))) {
                 return; // Skip saving duplicate states
             }
         }
-        undoStack.push(new GameState(board.getGrid(), players, currentPlayer));
+        undoStack.push(new GameState(board.getGrid(), players, currentPlayer, bag));
         redoStack.clear(); // Clear redo stack on new action
     }
 
     // Undoes the last move
     public boolean undo() {
         if (!undoStack.isEmpty()) {
-            redoStack.push(new GameState(board.getGrid(), players, currentPlayer));
+            redoStack.push(new GameState(board.getGrid(), players, currentPlayer, bag));
             GameState previousState = undoStack.pop();
             System.out.println("Undoing last move...");
             restoreState(previousState);
@@ -202,7 +202,7 @@ public class GameLogic {
     // Redoes the last undone move
     public boolean redo() {
         if (!redoStack.isEmpty()) {
-            undoStack.push(new GameState(board.getGrid(), players, currentPlayer));
+            undoStack.push(new GameState(board.getGrid(), players, currentPlayer, bag));
             GameState nextState = redoStack.pop();
             System.out.println("Redoing last move...");
             restoreState(nextState);
@@ -217,6 +217,8 @@ public class GameLogic {
         board.setBoard(state.getBoardState());
         players = state.getPlayers();
         currentPlayer = state.getCurrentPlayer();
+        bag = state.getTileBag(); // Restore the tile bag
+
     }
 
     // Helper method to create tiles from a word (each letter will be converted to a Tile)
@@ -296,6 +298,10 @@ public class GameLogic {
 
     public Player[] getPlayers() {
         return players;
+    }
+
+    public int getCurrentPlayer() {
+        return currentPlayer;
     }
 
 }

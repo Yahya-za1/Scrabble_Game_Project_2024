@@ -91,12 +91,18 @@ public class TileBag {
 
         Collections.shuffle(Tiles);
     }
+    public TileBag(TileBag original) {
+        this.Tiles = new ArrayList<>();
+        for (Tile tile : original.Tiles) {
+            this.Tiles.add(new Tile(tile)); // Deep copy of each tile
+        }
+    }
 
     public Tile DrawTile(){
         Tile Drawntile;
         if(!Tiles.isEmpty()){
-            Drawntile = Tiles.getFirst();
-            Tiles.removeFirst();
+            Drawntile = Tiles.get(0);
+            Tiles.remove(0);
             return Drawntile;
         }
         return null;

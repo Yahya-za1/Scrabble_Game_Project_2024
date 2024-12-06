@@ -4,14 +4,16 @@ public class GameState implements Serializable {
     private final Tile[][] boardState;
     private final Player[] players;
     private final int currentPlayer;
+    private final TileBag tileBag; // Store the state of the TileBag
 
     /**
      * Constructor to initialize the game state.
      */
-    public GameState(Tile[][] boardState, Player[] players, int currentPlayer) {
+    public GameState(Tile[][] boardState, Player[] players, int currentPlayer, TileBag tileBag) {
         this.boardState = deepCopyBoard(boardState);
         this.players = deepCopyPlayers(players);
         this.currentPlayer = currentPlayer;
+        this.tileBag = new TileBag(tileBag); // Use a copy constructor for TileBag
     }
 
     public Tile[][] getBoardState() {
@@ -24,6 +26,10 @@ public class GameState implements Serializable {
 
     public int getCurrentPlayer() {
         return currentPlayer;
+    }
+
+    public TileBag getTileBag() {
+        return new TileBag(tileBag); // Return a copy of the tile bag
     }
 
     // Helper method to deep copy the board state
