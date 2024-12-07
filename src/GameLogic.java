@@ -1,17 +1,20 @@
 /**
  * Class Author: Salim Habbal
  */
+import java.io.*;
 import java.util.Objects;
 import java.util.Scanner;
 import java.util.Stack;
 
-public class GameLogic {
+public class GameLogic implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private Board board;
     private Player[] players;
     private TileBag bag;
     private int currentPlayer;
-    private int numpasses; //game ends if both players pass twice
-    private AILogic aiLogic;
+    private int numpasses; // Game ends if both players pass twice
+    private transient AILogic aiLogic; // Mark as transient since it's not serializable
     private Stack<GameState> undoStack; // Stack to store game states for undo
     private Stack<GameState> redoStack; // Stack to store game states for redo
 
@@ -24,7 +27,7 @@ public class GameLogic {
             players[i] = new Player(playerNames[i]);
             players[i].drawHand(bag);
         }
-        currentPlayer = 0;  // Start with the first player
+        currentPlayer = 0; // Start with the first player
         numpasses = 0;
         aiLogic = new AILogic();
         undoStack = new Stack<>();
@@ -41,12 +44,11 @@ public class GameLogic {
             player.drawHand(bag);
             System.out.println(player.getName() + "'s turn.");
 
-            System.out.println("Your letters: " + player.showTiles());  // Shows letters the player has
-
+            System.out.println("Your letters: " + player.showTiles()); // Shows letters the player has
             System.out.println("Enter word, row, column, and orientation (H/V) or 'pass':");
-            System.out.println(player.isAI());
+
             if (!player.isAI()) {
-                System.out.println("human turn");
+                System.out.println("Human turn");
                 String input = scanner.nextLine();
 
                 if (input.equalsIgnoreCase("undo")) {
@@ -68,7 +70,7 @@ public class GameLogic {
                 }
 
                 if (input.equalsIgnoreCase("pass")) {
-                    numpasses += 1;
+                    numpasses++;
                     if (numpasses == 4) {
                         endGame();
                     }
@@ -84,7 +86,7 @@ public class GameLogic {
                     continue;
                 }
 
-                String wordInput = parts[0].toUpperCase();  // Allow any word directly
+                String wordInput = parts[0].toUpperCase();
                 int row, column;
                 boolean horizontal;
 
@@ -97,11 +99,8 @@ public class GameLogic {
                     continue;
                 }
 
-                // Create tiles from the input word
                 Tile[] wordTiles = player.getTilesForWord(wordInput);
 
-                // If wordTiles contains a blank tile, prompt user for which letter it represents
-                // Assign letters to blank tiles
                 if (wordTiles != null) {
                     for (Tile tile : wordTiles) {
                         if (tile.isBlank()) {
@@ -116,52 +115,46 @@ public class GameLogic {
                         }
                     }
                 }
-                // Create tiles from the input word
+
                 if (wordTiles == null) {
                     System.out.println("You don't have the tiles to form this word. Try again.");
                     continue;
                 }
 
-
                 saveState(); // Save the current state before making a move
 
                 int turnScore = board.enterWord(wordTiles, row, column, horizontal);
-                if (wordTiles != null && turnScore != -1) {
+                if (turnScore != -1) {
                     System.out.println("Word placed successfully!");
-                    player.addScore(turnScore); // changed how score is added due to allow intersecting words
-                    System.out.println(player.getName() + "'s score: " + player.getScore());  // Displays updated score
-                    player.removeTiles(wordInput);  // Removes used tiles from player's letters
+                    player.addScore(turnScore);
+                    System.out.println(player.getName() + "'s score: " + player.getScore());
+                    player.removeTiles(wordInput);
                     nextPlayer();
                 } else {
                     System.out.println("Invalid move. Try another.");
                 }
             } else {
                 int score = aiLogic.AIMove(player, board);
-                if (score == -1){
-                    numpasses += 1;
+                if (score == -1) {
+                    numpasses++;
                     if (numpasses == 4) {
                         endGame();
                     }
                     nextPlayer();
-                    continue;
                 } else {
-                    System.out.println("move succeeded: " + score);
+                    System.out.println("Move succeeded: " + score);
                     player.addScore(score);
                     nextPlayer();
-                    continue;
                 }
             }
         }
     }
 
-
-    // Moves to the next player
     private void nextPlayer() {
         currentPlayer = (currentPlayer + 1) % players.length;
     }
 
-    //ends the game for when neither player moves for 4 turns
-    private void endGame(){
+    private void endGame() {
         System.out.println("Game Over! Final Scores:");
         Player winner = players[0];
         for (Player player : players) {
@@ -171,125 +164,48 @@ public class GameLogic {
             }
         }
         System.out.println("Winner: " + winner.getName() + " with " + winner.getScore() + " points!");
-        System.exit(0); // Exit the program
+        System.exit(0);
     }
 
-    // Saves the current state to the undo stack
     public void saveState() {
-        if (!undoStack.isEmpty()) {
-            GameState lastState = undoStack.peek();
-            if (lastState.equals(new GameState(board.getGrid(), players, currentPlayer, bag))) {
-                return; // Skip saving duplicate states
-            }
-        }
         undoStack.push(new GameState(board.getGrid(), players, currentPlayer, bag));
-        redoStack.clear(); // Clear redo stack on new action
+        redoStack.clear();
     }
 
-    // Undoes the last move
     public boolean undo() {
         if (!undoStack.isEmpty()) {
             redoStack.push(new GameState(board.getGrid(), players, currentPlayer, bag));
             GameState previousState = undoStack.pop();
-            System.out.println("Undoing last move...");
             restoreState(previousState);
             return true;
         }
-        System.out.println("No moves to undo.");
         return false;
     }
 
-    // Redoes the last undone move
     public boolean redo() {
         if (!redoStack.isEmpty()) {
             undoStack.push(new GameState(board.getGrid(), players, currentPlayer, bag));
             GameState nextState = redoStack.pop();
-            System.out.println("Redoing last move...");
             restoreState(nextState);
             return true;
         }
-        System.out.println("No moves to redo.");
         return false;
     }
 
-    // Restores a given game state
     private void restoreState(GameState state) {
         board.setBoard(state.getBoardState());
         players = state.getPlayers();
         currentPlayer = state.getCurrentPlayer();
-        bag = state.getTileBag(); // Restore the tile bag
-
+        bag = state.getTileBag();
     }
 
-    // Helper method to create tiles from a word (each letter will be converted to a Tile)
-    private Tile[] createTilesFromWord(String word) {
-        Tile[] tiles = new Tile[word.length()];
-        for (int i = 0; i < word.length(); i++) {
-            char letter = word.charAt(i);
-            int score = getLetterScore(letter); // Simple method to determine letter score, could be more detailed
-            tiles[i] = new Tile(letter);
-        }
-        return tiles;
+    private void writeObject(ObjectOutputStream oos) throws IOException {
+        oos.defaultWriteObject();
     }
 
-    // Simplified scoring system (could be improved)
-    private int getLetterScore(char letter) {
-        switch (Character.toUpperCase(letter)) {
-            case 'A': case 'E': case 'I': case 'O': case 'N': case 'R': case 'T': case 'L': case 'S': case 'U':
-                return 1;
-            case 'D': case 'G':
-                return 2;
-            case 'B': case 'C': case 'M': case 'P':
-                return 3;
-            case 'F': case 'H': case 'V': case 'W': case 'Y':
-                return 4;
-            case 'K':
-                return 5;
-            case 'J': case 'X':
-                return 8;
-            case 'Q': case 'Z':
-                return 10;
-            default:
-                return 1;
-        }
-    }
-    // Scoring logic considering premium squares
-    private int calculateScore(Tile[] wordTiles, int row, int col, boolean horizontal) {
-        int totalScore = 0;
-        int wordMultiplier = 1;
-
-        for (int i = 0; i < wordTiles.length; i++) {
-            Tile tile = wordTiles[i];
-            int premium = board.getPremiumSquare(row, col);
-
-            // Apply premium square bonuses only for newly placed tiles
-            if (board.getGrid()[row][col] == null) { // If the tile was not already placed
-                if (premium == PremiumSquares.DOUBLE_LETTER) {
-                    totalScore += tile.getScore() * 2; // Double letter score
-                } else if (premium == PremiumSquares.TRIPLE_LETTER) {
-                    totalScore += tile.getScore() * 3; // Triple letter score
-                } else {
-                    totalScore += tile.getScore();
-                }
-
-                if (premium == PremiumSquares.DOUBLE_WORD) {
-                    wordMultiplier *= 2; // Double word score
-                } else if (premium == PremiumSquares.TRIPLE_WORD) {
-                    wordMultiplier *= 3; // Triple word score
-                }
-            } else {
-                totalScore += tile.getScore(); // Tile already placed, no premium applied
-            }
-
-            // Move to the next tile position
-            if (horizontal) {
-                col++;
-            } else {
-                row++;
-            }
-        }
-
-        return totalScore * wordMultiplier;
+    private void readObject(ObjectInputStream ois) throws IOException, ClassNotFoundException {
+        ois.defaultReadObject();
+        aiLogic = new AILogic(); // Reinitialize transient field
     }
 
     public Board getBoard() {
@@ -303,5 +219,5 @@ public class GameLogic {
     public int getCurrentPlayer() {
         return currentPlayer;
     }
-
 }
+

@@ -88,7 +88,7 @@ public class Player implements Serializable {
                         }
 
                          */
-                        char assignedLetter = remaining.getFirst();
+                        char assignedLetter = remaining.get(0);
                         tile.assignWildValue(assignedLetter);
                         result.add(tile);
                         tempHand.remove(tile);
