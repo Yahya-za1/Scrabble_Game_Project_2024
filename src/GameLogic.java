@@ -6,35 +6,47 @@ import java.util.Scanner;
 public class GameLogic {
     private Board board;
     private Player[] players;
-    private Dictionary dictionary;
+    private TileBag bag;
     private int currentPlayer;
+    private int numpasses; //game ends if both players pass twice
 
     // Sets up the game.
     public GameLogic(String[] playerNames) {
         board = new Board();
-        dictionary = new Dictionary("WordDictionary/words.txt");  // Loads words from the dictionary file
+        bag = new TileBag();
         players = new Player[playerNames.length];
         for (int i = 0; i < playerNames.length; i++) {
             players[i] = new Player(playerNames[i]);
+            players[i].drawHand(bag);
         }
         currentPlayer = 0;  // Start with the first player
+        numpasses = 0;
     }
 
     // Starts the game
-    public void start() {
+    public void startGame() {
         Scanner scanner = new Scanner(System.in);
 
         while (true) {
             board.currentBoard();
             Player player = players[currentPlayer];
             System.out.println(player.getName() + "'s turn.");
+
+            System.out.println("Your letters: " + player.showTiles());  // Shows letters the player has
+
             System.out.println("Enter word, row, column, and orientation (H/V) or 'pass':");
 
             String input = scanner.nextLine();
 
             if (input.equalsIgnoreCase("pass")) {
+                numpasses += 1;
+                if (numpasses == 4) {
+                    endGame();
+                }
                 nextPlayer();
                 continue;
+            } else {
+                numpasses = 0;
             }
 
             String[] parts = input.split(" ");
@@ -57,9 +69,31 @@ public class GameLogic {
             }
 
             // Create tiles from the input word
-            Tile[] wordTiles = createTilesFromWord(wordInput);
-            if (wordTiles != null && board.enterWord(wordTiles, row, column, horizontal)) {
+            Tile[] wordTiles = player.getTilesForWord(wordInput);
+
+            // If wordTiles contains a blank tile, prompt user for which letter it represents
+            // Assign letters to blank tiles
+            if (wordTiles != null) {
+                for (Tile tile : wordTiles) {
+                    if (tile.isBlank()) {
+                        System.out.println("Assign a letter for the blank tile:");
+                        String inputLetter = scanner.nextLine();
+                        while (inputLetter.length() != 1 || !Character.isLetter(inputLetter.charAt(0))) {
+                            System.out.println("Invalid input. Please enter a single letter:");
+                            inputLetter = scanner.nextLine();
+                        }
+                        char letter = inputLetter.toUpperCase().charAt(0);
+                        tile.assignWildValue(letter);
+                    }
+                }
+            }
+
+            int turnScore = board.enterWord(wordTiles, row, column, horizontal);
+            if (wordTiles != null && turnScore != -1) {
                 System.out.println("Word placed successfully!");
+                player.addScore(turnScore); // changed how score is added due to allow intersecting words
+                System.out.println(player.getName() + "'s score: " + player.getScore());  // Displays updated score
+                player.removeTiles(wordInput);  // Removes used tiles from player's letters
                 nextPlayer();
             } else {
                 System.out.println("Invalid move. Try another.");
@@ -67,9 +101,14 @@ public class GameLogic {
         }
     }
 
+
     // Moves to the next player
     private void nextPlayer() {
         currentPlayer = (currentPlayer + 1) % players.length;
+    }
+
+    //ends the game for when neither player moves for 4 turns
+    private void endGame(){
     }
 
     // Helper method to create tiles from a word (each letter will be converted to a Tile)
@@ -78,7 +117,7 @@ public class GameLogic {
         for (int i = 0; i < word.length(); i++) {
             char letter = word.charAt(i);
             int score = getLetterScore(letter); // Simple method to determine letter score, could be more detailed
-            tiles[i] = new Tile(letter, score);
+            tiles[i] = new Tile(letter);
         }
         return tiles;
     }
@@ -104,4 +143,43 @@ public class GameLogic {
                 return 1;
         }
     }
+    // Scoring logic considering premium squares
+    private int calculateScore(Tile[] wordTiles, int row, int col, boolean horizontal) {
+        int totalScore = 0;
+        int wordMultiplier = 1;
+
+        for (int i = 0; i < wordTiles.length; i++) {
+            Tile tile = wordTiles[i];
+            int premium = board.getPremiumSquare(row, col);
+
+            // Apply premium square bonuses only for newly placed tiles
+            if (board.getGrid()[row][col] == null) { // If the tile was not already placed
+                if (premium == PremiumSquares.DOUBLE_LETTER) {
+                    totalScore += tile.getScore() * 2; // Double letter score
+                } else if (premium == PremiumSquares.TRIPLE_LETTER) {
+                    totalScore += tile.getScore() * 3; // Triple letter score
+                } else {
+                    totalScore += tile.getScore();
+                }
+
+                if (premium == PremiumSquares.DOUBLE_WORD) {
+                    wordMultiplier *= 2; // Double word score
+                } else if (premium == PremiumSquares.TRIPLE_WORD) {
+                    wordMultiplier *= 3; // Triple word score
+                }
+            } else {
+                totalScore += tile.getScore(); // Tile already placed, no premium applied
+            }
+
+            // Move to the next tile position
+            if (horizontal) {
+                col++;
+            } else {
+                row++;
+            }
+        }
+
+        return totalScore * wordMultiplier;
+    }
+
 }
