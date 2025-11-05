@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<board>
+    <size>15</size> <!-- Board size -->
+    <premiumSquares>
+        <!-- Triple Word Squares -->
+        <square row="0" col="0" type="TRIPLE_WORD" />
+        <square row="0" col="7" type="TRIPLE_WORD" />
+        <square row="0" col="14" type="TRIPLE_WORD" />
+        <square row="7" col="0" type="TRIPLE_WORD" />
+        <square row="7" col="14" type="TRIPLE_WORD" />
+        <square row="14" col="0" type="TRIPLE_WORD" />
+        <square row="14" col="7" type="TRIPLE_WORD" />
+        <square row="14" col="14" type="TRIPLE_WORD" />
+
+        <!-- Double Word Squares -->
+        <square row="1" col="1" type="DOUBLE_WORD" />
+        <square row="2" col="2" type="DOUBLE_WORD" />
+        <square row="3" col="3" type="DOUBLE_WORD" />
+        <square row="4" col="4" type="DOUBLE_WORD" />
+        <square row="13" col="13" type="DOUBLE_WORD" />
+        <square row="12" col="12" type="DOUBLE_WORD" />
+        <square row="11" col="11" type="DOUBLE_WORD" />
+        <square row="10" col="10" type="DOUBLE_WORD" />
+
+        <!-- Triple Letter Squares -->
+        <square row="5" col="1" type="TRIPLE_LETTER" />
+        <square row="9" col="1" type="TRIPLE_LETTER" />
+        <square row="5" col="5" type="TRIPLE_LETTER" />
+        <square row="9" col="5" type="TRIPLE_LETTER" />
+        <square row="5" col="13" type="TRIPLE_LETTER" />
+        <square row="9" col="13" type="TRIPLE_LETTER" />
+
+        <!-- Double Letter Squares -->
+        <square row="0" col="3" type="DOUBLE_LETTER" />
+        <square row="7" col="3" type="DOUBLE_LETTER" />
+        <square row="14" col="3" type="DOUBLE_LETTER" />
+        <square row="0" col="11" type="DOUBLE_LETTER" />
+        <square row="7" col="11" type="DOUBLE_LETTER" />
+        <square row="14" col="11" type="DOUBLE_LETTER" />
+        <square row="6" col="6" type="DOUBLE_LETTER" />
+        <square row="8" col="6" type="DOUBLE_LETTER" />
+        <square row="6" col="8" type="DOUBLE_LETTER" />
+        <square row="8" col="8" type="DOUBLE_LETTER" />
+    </premiumSquares>
+</board>
